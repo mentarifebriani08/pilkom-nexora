@@ -1,29 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d1c">
+    <meta name="theme-color" content="#0b1710">
 
-    <title>PILKOM NEXORA | Discover Your Future</title>
+    <title>NEXORA | Digital Talent Ecosystem</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #080d1c;
-            --bg2: #101a31;
-            --panel: rgba(19, 29, 54, .78);
-            --blue: #4785ff;
-            --cyan: #36d9f5;
-            --purple: #9270ff;
-            --green: #42e7c1;
-            --text: #f4f7ff;
-            --muted: #9ba9c4;
-            --border: rgba(148, 170, 220, .15);
+            --bg: #0b1710;
+            --bg2: #14251a;
+            --panel: rgba(23, 47, 30, .82);
+            --green: #087a3d;
+            --green-light: #43a66a;
+            --lime: #c5e63b;
+            --yellow: #f2e51b;
+            --white: #f5f8f2;
+            --text: #f4f8f2;
+            --muted: #a9b8aa;
+            --border: rgba(190, 224, 150, .17);
+            --heading: 'Space Grotesk', sans-serif;
+            --body: 'DM Sans', sans-serif;
         }
 
         * {
@@ -34,13 +37,12 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
             background: var(--bg);
             color: var(--text);
+            font-family: var(--body);
             overflow-x: hidden;
         }
 
@@ -51,68 +53,18 @@
 
         button {
             font-family: inherit;
+            cursor: pointer;
         }
 
         .container {
-            width: min(1160px, 90%);
+            width: min(1180px, 90%);
             margin: auto;
         }
 
-        /* BACKGROUND */
-
-        .background-glow {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .orb {
-            position: absolute;
-            width: 450px;
-            height: 450px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: .17;
-            animation: orbFloat 10s ease-in-out infinite alternate;
-        }
-
-        .orb.one {
-            background: #245bff;
-            top: -180px;
-            left: -130px;
-        }
-
-        .orb.two {
-            background: #873cff;
-            right: -180px;
-            top: 25%;
-            animation-delay: -4s;
-        }
-
-        .orb.three {
-            background: #00c9e9;
-            bottom: -250px;
-            left: 30%;
-            animation-delay: -7s;
-        }
-
-        .grid-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(108,145,220,.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(108,145,220,.035) 1px, transparent 1px);
-            background-size: 55px 55px;
-            mask-image: linear-gradient(to bottom, black, transparent 90%);
-        }
-
-        @keyframes orbFloat {
-            from { transform: translate(0, 0) scale(1); }
-            to { transform: translate(70px, 50px) scale(1.2); }
+        .gradient-text {
+            background: linear-gradient(100deg, var(--lime), var(--yellow), #8edc69);
+            -webkit-background-clip: text;
+            color: transparent;
         }
 
         /* NAVBAR */
@@ -120,29 +72,35 @@
         .navbar {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
             z-index: 100;
-            background: rgba(8,13,28,.72);
-            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            transition: .35s;
+        }
+
+        .navbar.scrolled {
+            background: rgba(8, 22, 13, .92);
+            backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
-            transition: .3s;
+            padding: 13px 0;
         }
 
         .nav-inner {
-            height: 76px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 25px;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 11px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 23px;
-            font-weight: 700;
-            letter-spacing: -.8px;
+            font-family: var(--heading);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
         }
 
         .brand-icon {
@@ -151,189 +109,242 @@
             display: grid;
             place-items: center;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--blue), var(--purple));
-            box-shadow: 0 0 24px rgba(71,133,255,.4);
-            font-size: 21px;
+            color: var(--bg);
+            background: linear-gradient(135deg, var(--lime), var(--green-light));
+            box-shadow: 0 0 25px rgba(197, 230, 59, .2);
         }
 
-        .brand-name {
-            background: linear-gradient(90deg, #fff, #75b8ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
+        .brand small {
+            display: block;
+            font-family: var(--body);
+            font-size: 8px;
+            color: var(--muted);
+            letter-spacing: 2px;
+            font-weight: 700;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 34px;
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 500;
+            gap: 32px;
         }
 
         .nav-links a {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
             transition: .3s;
         }
 
         .nav-links a:hover {
-            color: white;
+            color: var(--lime);
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .btn {
             display: inline-flex;
-            justify-content: center;
             align-items: center;
-            gap: 8px;
-            padding: 12px 21px;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 22px;
             border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid transparent;
             transition: .3s;
-            cursor: pointer;
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border);
-            color: white;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--blue);
-            background: rgba(71,133,255,.1);
-            transform: translateY(-2px);
         }
 
         .btn-primary {
-            color: white;
-            background: linear-gradient(110deg, #3477f5, #7856ed);
-            box-shadow: 0 8px 25px rgba(65,105,255,.25);
+            color: #102016;
+            background: linear-gradient(110deg, var(--lime), var(--yellow));
+            box-shadow: 0 8px 25px rgba(197, 230, 59, .15);
         }
 
         .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(197, 230, 59, .3);
+        }
+
+        .btn-outline {
+            color: var(--white);
+            border-color: rgba(197, 230, 59, .4);
+            background: rgba(255,255,255,.04);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--lime);
+            background: rgba(197,230,59,.1);
             transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(65,105,255,.45);
         }
 
         .menu-toggle {
             display: none;
-            color: white;
-            border: 0;
-            background: none;
-            font-size: 25px;
-            cursor: pointer;
+            border: 1px solid var(--border);
+            color: var(--lime);
+            background: var(--panel);
+            border-radius: 9px;
+            padding: 9px 12px;
+            font-size: 20px;
         }
 
-        /* HERO */
+        /* HERO SLIDER */
 
         .hero {
             min-height: 760px;
-            padding: 155px 0 90px;
+            position: relative;
             display: flex;
             align-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--bg);
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.03fr .97fr;
-            align-items: center;
-            gap: 55px;
+        .hero-bg-slides,
+        .hero-bg,
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
         }
 
-        .hero-copy {
+        .hero-bg {
+            opacity: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.14);
+            transition: opacity 1.2s ease, transform 7s ease;
+        }
+
+        .hero-bg.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            z-index: 1;
+            background:
+                linear-gradient(90deg,
+                    rgba(5, 18, 10, .97) 0%,
+                    rgba(5, 18, 10, .86) 43%,
+                    rgba(5, 18, 10, .48) 78%,
+                    rgba(5, 18, 10, .32) 100%),
+                linear-gradient(0deg,
+                    rgba(5, 18, 10, .9),
+                    transparent 60%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: .13;
+            background-image: radial-gradient(rgba(197,230,59,.7) .7px, transparent .7px);
+            background-size: 28px 28px;
+        }
+
+        .hero-content-wrap {
+            width: 100%;
             position: relative;
-            min-width: 0;
+            z-index: 3;
+            padding-top: 120px;
+            padding-bottom: 70px;
         }
 
-        .eyebrow {
+        .hero-label {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            border: 1px solid rgba(76,139,255,.25);
-            background: rgba(48,100,210,.1);
-            padding: 9px 15px;
-            border-radius: 50px;
-            color: #9fc4ff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.3px;
-            margin-bottom: 27px;
+            gap: 10px;
+            padding: 10px 16px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(197,230,59,.35);
+            border-radius: 30px;
+            color: var(--lime);
+            background: rgba(10,30,16,.55);
+            backdrop-filter: blur(12px);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
         }
 
-        .live-dot {
-            width: 7px;
-            height: 7px;
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 12px var(--green);
-            animation: pulse 1.5s infinite;
+            background: var(--lime);
+            box-shadow: 0 0 12px var(--lime);
+            animation: pulse 1.8s infinite;
         }
 
         @keyframes pulse {
-            50% { opacity: .35; transform: scale(.75); }
-        }
-
-        .hero-slider {
-            position: relative;
-            min-height: 390px;
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197,230,59,.5); }
+            50% { box-shadow: 0 0 0 8px rgba(197,230,59,0); }
         }
 
         .hero-slide {
             display: none;
-            animation: slideEnter .65s ease both;
+            max-width: 760px;
         }
 
         .hero-slide.active {
             display: block;
+            animation: slideEnter .85s cubic-bezier(.2,.8,.2,1) both;
         }
 
         @keyframes slideEnter {
             from {
                 opacity: 0;
-                transform: translateX(35px);
-                filter: blur(5px);
+                transform: translateY(35px);
+                filter: blur(8px);
             }
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: translateY(0);
                 filter: blur(0);
             }
         }
 
         .hero-slide h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(42px, 5vw, 66px);
-            line-height: 1.08;
-            letter-spacing: -2.8px;
+            font-family: var(--heading);
+            font-size: clamp(45px, 6.3vw, 79px);
             font-weight: 700;
+            letter-spacing: -3.5px;
+            line-height: 1.08;
             margin-bottom: 25px;
+            text-shadow: 0 5px 25px rgba(0,0,0,.2);
         }
 
-        .gradient-text {
-            background: linear-gradient(95deg, #69a5ff, #8e7bff, #47d8ed);
-            background-size: 200% auto;
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: textGradient 5s linear infinite;
+        .hero-slide p {
+            max-width: 620px;
+            color: rgba(245,248,242,.86);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: .2px;
+            line-height: 2;
+            margin-bottom: 32px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.4);
         }
 
-        @keyframes textGradient {
-            to { background-position: 200% center; }
+        .hero-slide.active h1 {
+            animation: textReveal .8s .12s both;
         }
 
-        .hero-description {
-            max-width: 500px;
-            font-size: 15px;
-            line-height: 1.9;
-            color: var(--muted);
-            margin-bottom: 33px;
+        .hero-slide.active p {
+            animation: textReveal .8s .3s both;
+        }
+
+        .hero-slide.active .hero-buttons {
+            animation: textReveal .8s .48s both;
+        }
+
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-buttons {
@@ -342,650 +353,548 @@
             gap: 13px;
         }
 
-        .hero-buttons .btn {
-            padding: 15px 24px;
-        }
-
-        .slider-controls {
+        .hero-controls {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 17px;
+            margin-top: 48px;
         }
 
-        .slider-arrow {
-            width: 42px;
-            height: 42px;
+        .hero-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .hero-dot {
+            width: 9px;
+            height: 9px;
+            border: 0;
+            border-radius: 20px;
+            background: rgba(255,255,255,.4);
+            transition: .4s;
+        }
+
+        .hero-dot.active {
+            width: 38px;
+            background: var(--lime);
+            box-shadow: 0 0 15px rgba(197,230,59,.7);
+        }
+
+        .hero-counter {
+            color: var(--lime);
+            font-family: var(--heading);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-arrows {
+            display: flex;
+            gap: 8px;
+        }
+
+        .round-btn {
+            width: 39px;
+            height: 39px;
+            border: 1px solid rgba(197,230,59,.35);
+            background: rgba(10,30,16,.55);
+            backdrop-filter: blur(10px);
+            color: var(--lime);
             border-radius: 50%;
-            border: 1px solid var(--border);
-            color: white;
-            background: rgba(255,255,255,.05);
-            cursor: pointer;
-            font-size: 18px;
             transition: .3s;
         }
 
-        .slider-arrow:hover {
-            background: var(--blue);
-            transform: scale(1.08);
+        .round-btn:hover {
+            color: var(--bg);
+            background: var(--lime);
+            transform: scale(1.1);
         }
 
-        .slider-dots {
-            display: flex;
-            gap: 7px;
-            align-items: center;
-        }
+        /* MARQUEE */
 
-        .slider-dot {
-            width: 8px;
-            height: 8px;
-            border: 0;
-            border-radius: 20px;
-            background: #42516e;
-            cursor: pointer;
-            transition: .35s;
-        }
-
-        .slider-dot.active {
-            width: 28px;
-            background: linear-gradient(90deg, var(--blue), var(--cyan));
-            box-shadow: 0 0 12px rgba(54,217,245,.4);
-        }
-
-        .slider-counter {
-            margin-left: auto;
-            color: var(--muted);
-            font-size: 11px;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .slider-counter strong {
-            color: white;
-            font-size: 17px;
-        }
-
-        .hero-progress {
-            height: 2px;
-            width: 100%;
-            background: rgba(255,255,255,.08);
-            margin-top: 18px;
+        .marquee {
             overflow: hidden;
-            border-radius: 10px;
+            background: linear-gradient(90deg, var(--green), #164f2d, var(--green));
+            border-top: 1px solid rgba(197,230,59,.2);
+            border-bottom: 1px solid rgba(197,230,59,.2);
+            padding: 16px 0;
         }
 
-        .hero-progress span {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: linear-gradient(90deg, var(--blue), var(--cyan));
-        }
-
-        .hero-progress span.run {
-            animation: progressRun 5s linear forwards;
-        }
-
-        @keyframes progressRun {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        .hero-note {
-            margin-top: 22px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #8392af;
-            font-size: 11px;
-        }
-
-        .hero-note strong {
-            color: #cbd8f4;
-        }
-
-        /* DASHBOARD PREVIEW */
-
-        .dashboard-scene {
-            position: relative;
-            perspective: 1000px;
-            animation: heroFloat 6s ease-in-out infinite;
-        }
-
-        @keyframes heroFloat {
-            0%, 100% { transform: translateY(0) rotateY(-4deg); }
-            50% { transform: translateY(-15px) rotateY(0deg); }
-        }
-
-        .dashboard {
-            position: relative;
-            padding: 22px;
-            background: linear-gradient(145deg, rgba(25,39,72,.94), rgba(12,20,41,.97));
-            border: 1px solid rgba(126,158,228,.23);
-            border-radius: 20px;
-            box-shadow: 0 35px 90px rgba(0,0,0,.4), 0 0 55px rgba(54,110,255,.12);
-            overflow: hidden;
-        }
-
-        .dashboard::before {
-            content: "";
-            position: absolute;
-            width: 240px;
-            height: 240px;
-            background: #286dff;
-            opacity: .12;
-            filter: blur(90px);
-            top: -120px;
-            right: -50px;
-        }
-
-        .dash-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 26px;
-        }
-
-        .dash-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .dash-subtitle {
-            font-size: 10px;
-            color: var(--muted);
-            margin-top: 5px;
-        }
-
-        .dash-status {
-            color: #4be4b7;
-            background: rgba(75,228,183,.1);
-            border: 1px solid rgba(75,228,183,.18);
-            padding: 6px 10px;
-            border-radius: 30px;
-            font-size: 9px;
-        }
-
-        .profile-row {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 15px;
-            background: rgba(255,255,255,.035);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            margin-bottom: 16px;
-        }
-
-        .avatar {
-            width: 46px;
-            height: 46px;
-            border-radius: 13px;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(135deg, #3477f5, #a16cff);
-            font-size: 20px;
-        }
-
-        .profile-name {
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .profile-role {
-            font-size: 10px;
-            color: var(--muted);
-            margin-top: 5px;
-        }
-
-        .score {
-            margin-left: auto;
-            text-align: right;
-        }
-
-        .score strong {
-            color: #66d9ff;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 23px;
-        }
-
-        .score span {
-            display: block;
-            font-size: 9px;
-            color: var(--muted);
-        }
-
-        .dash-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .stat-box {
-            background: rgba(255,255,255,.035);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 13px 10px;
-        }
-
-        .stat-box small {
-            color: var(--muted);
-            font-size: 9px;
-        }
-
-        .stat-box strong {
-            display: block;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 19px;
-            margin-top: 8px;
-        }
-
-        .stat-box em {
-            font-size: 9px;
-            font-style: normal;
-            color: #51dbb2;
-        }
-
-        .dash-bottom {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .mini-panel {
-            padding: 15px;
-            border: 1px solid var(--border);
-            background: rgba(255,255,255,.025);
-            border-radius: 12px;
-        }
-
-        .mini-panel h4 {
-            font-size: 10px;
-            margin-bottom: 13px;
-        }
-
-        .bar-item {
-            margin-bottom: 11px;
-        }
-
-        .bar-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 9px;
-            color: #a9b8d4;
-            margin-bottom: 6px;
-        }
-
-        .bar-track {
-            height: 5px;
-            border-radius: 10px;
-            background: #263653;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            height: 100%;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #3477f5, #49d7e9);
-            animation: fillBar 2s ease both;
-        }
-
-        @keyframes fillBar {
-            from { width: 0; }
-        }
-
-        .match-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 9px;
-        }
-
-        .match-item:last-child {
-            border: 0;
-        }
-
-        .match-percent {
-            color: #55e1bd;
-            font-weight: 700;
-        }
-
-        .floating-tag {
-            position: absolute;
-            z-index: 2;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(118,160,255,.28);
-            background: rgba(20,36,68,.9);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 15px 40px rgba(0,0,0,.3);
-            font-size: 10px;
-            animation: tagFloat 4s ease-in-out infinite;
-        }
-
-        .tag-one {
-            top: 18%;
-            right: -30px;
-        }
-
-        .tag-two {
-            bottom: 7%;
-            left: -35px;
-            animation-delay: -2s;
-        }
-
-        @keyframes tagFloat {
-            50% { transform: translateY(-12px); }
-        }
-
-        .tag-icon {
-            color: #5ce5c4;
-            font-size: 15px;
-            margin-right: 5px;
-        }
-
-        /* TICKER */
-
-        .ticker {
-            overflow: hidden;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            background: rgba(18,29,53,.55);
-            padding: 17px 0;
-        }
-
-        .ticker-track {
+        .marquee-track {
             display: flex;
             width: max-content;
-            animation: tickerMove 28s linear infinite;
+            animation: marquee 28s linear infinite;
         }
 
-        .ticker-track span {
-            color: #a9badb;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
+        .marquee-track span {
             padding: 0 30px;
+            font-family: var(--heading);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--white);
             white-space: nowrap;
         }
 
-        .ticker-track b {
-            color: var(--cyan);
-            margin-right: 12px;
+        .marquee-track b {
+            color: var(--lime);
+            margin-right: 30px;
         }
 
-        @keyframes tickerMove {
+        @keyframes marquee {
             to { transform: translateX(-50%); }
         }
 
-        .ticker:hover .ticker-track {
-            animation-play-state: paused;
-        }
+        /* SECTION GLOBAL */
 
-        /* GENERAL SECTIONS */
-
-        section.content-section {
-            padding: 100px 0;
+        .section {
+            padding: 110px 0;
+            position: relative;
         }
 
         .section-heading {
-            max-width: 650px;
+            max-width: 690px;
             margin: 0 auto 55px;
             text-align: center;
         }
 
         .section-label {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #76aaff;
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
             margin-bottom: 16px;
         }
 
         .section-heading h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(30px, 4vw, 43px);
-            letter-spacing: -1.4px;
-            line-height: 1.2;
-            margin-bottom: 16px;
+            font-family: var(--heading);
+            font-size: clamp(32px, 4.5vw, 49px);
+            letter-spacing: -1.8px;
+            line-height: 1.15;
+            margin-bottom: 18px;
         }
 
         .section-heading p {
+            color: var(--muted);
             font-size: 14px;
-            line-height: 1.8;
-            color: var(--muted);
+            line-height: 1.9;
         }
 
-        /* STATS */
-
-        .stats-section {
-            padding: 70px 0;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
-
-        .stat-card {
-            padding: 25px;
-            border: 1px solid var(--border);
-            background: rgba(20,31,57,.55);
-            border-radius: 15px;
-            text-align: center;
-            transition: .35s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-7px);
-            border-color: rgba(85,145,255,.5);
-            box-shadow: 0 15px 35px rgba(48,103,225,.12);
-        }
-
-        .stat-card strong {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 31px;
-            color: #85b8ff;
-        }
-
-        .stat-card p {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 8px;
-        }
-
-        /* FEATURES */
+        /* FEATURES BENTO */
 
         .features-section {
-            background: linear-gradient(180deg, transparent, rgba(28,43,80,.16), transparent);
+            background:
+                radial-gradient(ellipse at 10% 20%, rgba(8,122,61,.15), transparent 45%),
+                var(--bg);
         }
 
         .features-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 17px;
+        }
+
+        .feature-card {
+            grid-column: span 4;
+            position: relative;
+            min-height: 265px;
+            padding: 29px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(28,58,36,.85), rgba(15,32,20,.93));
+            transition: .4s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .feature-card:nth-child(1),
+        .feature-card:nth-child(7) {
+            grid-column: span 5;
+        }
+
+        .feature-card:nth-child(8) {
+            grid-column: span 7;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            top: -110px;
+            right: -90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(197,230,59,.16), transparent 70%);
+            transition: .5s;
+        }
+
+        .feature-card::after {
+            content: attr(data-index);
+            position: absolute;
+            right: 22px;
+            bottom: -15px;
+            font-family: var(--heading);
+            font-size: 95px;
+            font-weight: 700;
+            color: rgba(197,230,59,.045);
+            pointer-events: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(197,230,59,.55);
+            box-shadow: 0 22px 50px rgba(0,0,0,.23);
+        }
+
+        .feature-card:hover::before {
+            transform: scale(1.5);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            color: var(--lime);
+            background: rgba(197,230,59,.1);
+            border: 1px solid rgba(197,230,59,.2);
+            margin-bottom: 25px;
+            transition: .35s;
+        }
+
+        .feature-card:hover .feature-icon {
+            color: var(--bg);
+            background: var(--lime);
+            transform: rotate(-7deg) scale(1.08);
+        }
+
+        .feature-icon svg {
+            width: 25px;
+            height: 25px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-kicker {
+            color: var(--green-light);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card h3 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--heading);
+            font-size: 19px;
+            margin-bottom: 12px;
+            letter-spacing: -.5px;
+        }
+
+        .feature-card p {
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            max-width: 390px;
+        }
+
+
+
+        /* FEATURE DETAIL PAGE TRANSITION */
+        .feature-card { cursor: pointer; }
+        .feature-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+        .feature-detail {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            overflow-y: auto;
+            padding: 110px 5% 60px;
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(8,122,61,.24), transparent 45%),
+                linear-gradient(145deg, #102116, #0b1710 65%);
+            opacity: 0;
+            transform: translateX(35px);
+            transition: opacity .38s ease, transform .48s cubic-bezier(.2,.8,.2,1);
+        }
+        .feature-detail.active {
+            display: block;
+        }
+        .feature-detail.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .detail-inner {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+        .detail-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 17px;
+            margin-bottom: 55px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--lime);
+            background: rgba(255,255,255,.04);
+            font-weight: 700;
+            transition: .3s;
+        }
+        .detail-back:hover { background: rgba(197,230,59,.1); transform: translateX(-4px); }
+        .detail-number { color: var(--green-light); font-size: 11px; font-weight: 800; letter-spacing: 3px; margin-bottom: 18px; }
+        .detail-icon {
+            width: 72px; height: 72px; display: grid; place-items: center;
+            border: 1px solid rgba(197,230,59,.25); border-radius: 20px;
+            color: var(--lime); background: rgba(197,230,59,.1); margin-bottom: 28px;
+        }
+        .detail-icon svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .detail-inner h1 { max-width: 780px; font-family: var(--heading); font-size: clamp(38px, 6vw, 65px); line-height: 1.1; letter-spacing: -2px; margin-bottom: 22px; }
+        .detail-description { max-width: 720px; color: var(--muted); font-size: 16px; line-height: 2; margin-bottom: 38px; }
+        .detail-info { max-width: 720px; padding: 27px; border: 1px solid var(--border); border-radius: 18px; background: rgba(255,255,255,.035); }
+        .detail-info h2 { font-family: var(--heading); font-size: 19px; margin-bottom: 12px; }
+        .detail-info p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+        @media (max-width: 700px) {
+            .feature-detail { padding: 95px 5% 40px; }
+            .detail-back { margin-bottom: 40px; }
+            .detail-description { font-size: 14px; }
+        }
+
+
+        /* PUBLIC HOMEPAGE SECTIONS */
+        .intro-section {
+            padding: 105px 0;
+            background: linear-gradient(180deg, #102116, #0b1710);
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+        }
+        .intro-copy .section-label { text-align: left; }
+        .intro-copy h2 {
+            font-family: var(--heading);
+            font-size: clamp(32px, 4.2vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            margin: 12px 0 20px;
+        }
+        .intro-copy p { color: var(--muted); font-size: 14px; line-height: 2; margin-bottom: 24px; }
+        .intro-points { display: grid; gap: 13px; margin: 25px 0 30px; }
+        .intro-point { display: flex; align-items: flex-start; gap: 12px; color: #eaf1e8; font-size: 13px; line-height: 1.7; }
+        .intro-point span { color: var(--lime); font-weight: 900; }
+        .intro-visual {
+            min-height: 390px; position: relative; overflow: hidden;
+            border: 1px solid var(--border); border-radius: 24px;
+            background: #14251a;
+            box-shadow: 0 25px 70px rgba(0,0,0,.25);
+            isolation: isolate;
+        }
+        .intro-slides { position: absolute; inset: 0; }
+        .intro-slide {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            opacity: 0; transform: scale(1.045);
+            transition: opacity 1.15s ease, transform 5.5s ease;
+        }
+        .intro-slide.active { opacity: 1; transform: scale(1); }
+        .intro-visual::after {
+            content: ''; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(0deg, rgba(5,18,10,.92), rgba(5,18,10,.04) 75%);
+            pointer-events: none;
+        }
+        .visual-caption { position: absolute; z-index: 1; left: 25px; right: 25px; bottom: 25px; }
+        .visual-caption strong { display: block; font: 700 22px var(--heading); margin-bottom: 7px; }
+        .visual-caption span { color: #d3dfd2; font-size: 12px; }
+        .audience-section { padding: 95px 0; background: #0d1c12; }
+        .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .audience-card { padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: rgba(255,255,255,.025); transition: .3s; }
+        .audience-card:hover { transform: translateY(-6px); border-color: rgba(197,230,59,.45); background: rgba(197,230,59,.045); }
+        .audience-card .audience-icon { font-size: 25px; margin-bottom: 18px; }
+        .audience-card h3 { font: 700 18px var(--heading); margin-bottom: 11px; }
+        .audience-card p { color: var(--muted); font-size: 12px; line-height: 1.9; }
+        .opportunity-section { padding: 100px 0; background: radial-gradient(ellipse at 90% 30%, rgba(8,122,61,.13), transparent 45%), var(--bg); }
+        .opportunity-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 35px; }
+        .opportunity-head .section-heading { margin: 0; text-align: left; }
+        .opportunity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+        .opportunity-card { padding: 24px; border: 1px solid var(--border); border-radius: 17px; background: linear-gradient(145deg, rgba(28,58,36,.7), rgba(15,32,20,.9)); }
+        .opportunity-type { display: inline-block; padding: 6px 10px; border-radius: 30px; color: var(--lime); background: rgba(197,230,59,.1); font-size: 9px; font-weight: 800; letter-spacing: 1px; margin-bottom: 18px; }
+        .opportunity-card h3 { font: 700 17px var(--heading); margin-bottom: 9px; }
+        .opportunity-card p { color: var(--muted); font-size: 12px; line-height: 1.8; margin-bottom: 18px; }
+        .opportunity-meta { color: #d5e0d4; font-size: 11px; display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+        .opportunity-note { color: var(--muted); font-size: 10px; margin-top: 18px; }
+        .partners-section { padding: 85px 0; background: #102116; }
+        .partners-panel { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 40px; padding: 35px; border: 1px solid var(--border); border-radius: 22px; background: rgba(255,255,255,.025); }
+        .partners-panel h2 { font: 700 clamp(26px, 3vw, 36px) var(--heading); line-height: 1.2; margin: 12px 0; }
+        .partners-panel p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+        .partner-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .partner-tags span { padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; color: #dce8d9; background: rgba(255,255,255,.035); font-size: 11px; font-weight: 700; }
+        @media (max-width: 950px) {
+            .intro-grid, .partners-panel { grid-template-columns: 1fr; }
+            .opportunity-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 700px) {
+            .intro-section, .audience-section, .opportunity-section, .partners-section { padding: 75px 0; }
+            .intro-visual { min-height: 280px; }
+            .audience-grid, .opportunity-grid { grid-template-columns: 1fr; }
+            .opportunity-head { align-items: flex-start; flex-direction: column; }
+            .partners-panel { padding: 25px; }
+        }
+
+        /* WORKFLOW */
+
+        .workflow-section {
+            background: linear-gradient(180deg, #102116, #0b1710);
+        }
+
+        .workflow-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 18px;
         }
 
-        .feature-card {
-            position: relative;
-            padding: 27px 23px;
-            border-radius: 17px;
-            background: linear-gradient(145deg, rgba(25,38,68,.8), rgba(14,23,43,.8));
-            border: 1px solid var(--border);
-            overflow: hidden;
-            transition: .4s;
-        }
-
-        .feature-card::after {
-            content: "";
-            position: absolute;
-            top: -90px;
-            right: -90px;
-            width: 160px;
-            height: 160px;
-            background: var(--blue);
-            filter: blur(90px);
-            opacity: 0;
-            transition: .4s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(90,145,255,.45);
-            box-shadow: 0 20px 45px rgba(0,0,0,.25);
-        }
-
-        .feature-card:hover::after {
-            opacity: .25;
-        }
-
-        .feature-icon {
-            width: 49px;
-            height: 49px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(65,126,255,.25), rgba(141,94,255,.2));
-            border: 1px solid rgba(106,151,255,.2);
-            font-size: 22px;
-            margin-bottom: 23px;
-            transition: .4s;
-        }
-
-        .feature-card:hover .feature-icon {
-            transform: rotate(-8deg) scale(1.1);
-        }
-
-        .feature-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.9;
-        }
-
-        /* WORKFLOW */
-
-        .workflow-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
         .workflow-card {
-            text-align: center;
-            padding: 25px 18px;
             position: relative;
+            padding: 30px 23px;
+            min-height: 230px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            transition: .35s;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-7px);
+            background: rgba(197,230,59,.06);
+            border-color: rgba(197,230,59,.4);
         }
 
         .workflow-number {
-            width: 53px;
-            height: 53px;
-            display: grid;
-            place-items: center;
-            border-radius: 16px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, #367af5, #855bfa);
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: var(--heading);
+            color: var(--lime);
+            font-size: 35px;
             font-weight: 700;
-            font-size: 18px;
-            box-shadow: 0 10px 30px rgba(70,112,255,.25);
-            animation: numberGlow 3s infinite alternate;
-        }
-
-        @keyframes numberGlow {
-            to { box-shadow: 0 0 30px rgba(75,125,255,.45); }
+            margin-bottom: 25px;
         }
 
         .workflow-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            margin-bottom: 10px;
+            font-family: var(--heading);
+            font-size: 17px;
+            margin-bottom: 12px;
         }
 
         .workflow-card p {
-            font-size: 11px;
-            line-height: 1.8;
             color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
         }
 
         /* CTA */
 
         .cta-section {
-            padding: 60px 0 110px;
+            padding: 100px 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(197,230,59,.13), transparent 60%),
+                var(--bg);
         }
 
         .cta-box {
             position: relative;
             overflow: hidden;
             text-align: center;
-            padding: 70px 25px;
-            border-radius: 25px;
-            border: 1px solid rgba(113,155,255,.25);
-            background: linear-gradient(115deg, rgba(32,76,160,.4), rgba(93,57,165,.35), rgba(22,95,137,.3));
-            background-size: 200% 200%;
-            animation: ctaGradient 8s ease infinite;
+            padding: 75px 30px;
+            border: 1px solid rgba(197,230,59,.3);
+            border-radius: 28px;
+            background: linear-gradient(135deg, #183c24, #102116);
         }
 
-        @keyframes ctaGradient {
-            50% { background-position: 100% 100%; }
+        .cta-box::before,
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(197,230,59,.12);
+            border-radius: 50%;
+        }
+
+        .cta-box::before {
+            top: -150px;
+            left: -100px;
+        }
+
+        .cta-box::after {
+            bottom: -160px;
+            right: -90px;
         }
 
         .cta-box h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(28px, 4vw, 42px);
-            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            font-family: var(--heading);
+            font-size: clamp(30px, 5vw, 48px);
+            letter-spacing: -1.5px;
+            margin-bottom: 17px;
         }
 
         .cta-box p {
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
             max-width: 570px;
-            margin: 0 auto 27px;
-            color: #b3c1de;
-            font-size: 13px;
-            line-height: 1.8;
+            margin: 0 auto 28px;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .cta-box .btn {
+            position: relative;
+            z-index: 1;
         }
 
         /* FOOTER */
 
-        footer {
+        .footer {
             border-top: 1px solid var(--border);
-            padding: 35px 0;
+            padding: 45px 0;
+            background: #08130c;
         }
 
         .footer-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            gap: 25px;
+            flex-wrap: wrap;
         }
 
-        .footer-inner p {
-            font-size: 11px;
+        .footer p {
             color: var(--muted);
+            font-size: 11px;
         }
 
         .footer-links {
             display: flex;
-            gap: 20px;
-            font-size: 11px;
+            gap: 22px;
+        }
+
+        .footer-links a {
             color: var(--muted);
+            font-size: 11px;
+            transition: .3s;
         }
 
         .footer-links a:hover {
-            color: white;
+            color: var(--lime);
         }
 
-        /* SCROLL REVEAL */
+        /* SCROLL ANIMATION */
 
         .reveal {
             opacity: 0;
@@ -993,68 +902,34 @@
             transition: opacity .8s ease, transform .8s ease;
         }
 
-        .reveal.show {
+        .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .features-grid .feature-card:nth-child(2),
-        .stats-grid .stat-card:nth-child(2),
-        .workflow-grid .workflow-card:nth-child(2) {
-            transition-delay: .1s;
-        }
-
-        .features-grid .feature-card:nth-child(3),
-        .stats-grid .stat-card:nth-child(3),
-        .workflow-grid .workflow-card:nth-child(3) {
-            transition-delay: .2s;
-        }
-
-        .features-grid .feature-card:nth-child(4),
-        .stats-grid .stat-card:nth-child(4),
-        .workflow-grid .workflow-card:nth-child(4) {
-            transition-delay: .3s;
-        }
-
         /* RESPONSIVE */
 
-        @media (max-width: 1000px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 65px;
+        @media (max-width: 950px) {
+            .nav-links {
+                gap: 17px;
             }
 
-            .hero-copy {
-                text-align: center;
-            }
-
-            .hero-description {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons,
-            .hero-note {
-                justify-content: center;
-            }
-
-            .slider-controls {
-                justify-content: center;
-            }
-
-            .dashboard-scene {
-                width: min(550px, 90%);
-                margin: auto;
-            }
-
-            .features-grid {
+            .workflow-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-card:nth-child(n) {
+                grid-column: span 6;
+            }
+
+            .feature-card:nth-child(8) {
+                grid-column: span 12;
             }
         }
 
-        @media (max-width: 720px) {
-            .nav-inner {
-                height: 68px;
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 14px 0;
             }
 
             .menu-toggle {
@@ -1064,138 +939,79 @@
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 68px;
-                left: 0;
-                width: 100%;
-                background: #101a31;
-                padding: 22px 5%;
+                top: 75px;
+                left: 5%;
+                width: 90%;
+                padding: 22px;
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                background: #102116;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 23px;
-                border-bottom: 1px solid var(--border);
+                gap: 22px;
             }
 
-            .nav-links.active {
+            .nav-links.open {
                 display: flex;
             }
 
-            .nav-actions {
-                display: none;
+            .nav-actions .btn {
+                padding: 10px 12px;
+                font-size: 10px;
             }
 
             .hero {
-                padding-top: 130px;
-                min-height: auto;
+                min-height: 710px;
             }
 
-            .hero-slider {
-                min-height: 430px;
+            .hero-overlay {
+                background:
+                    linear-gradient(90deg, rgba(5,18,10,.93), rgba(5,18,10,.72)),
+                    linear-gradient(0deg, rgba(5,18,10,.93), transparent);
+            }
+
+            .hero-content-wrap {
+                padding-top: 120px;
             }
 
             .hero-slide h1 {
-                font-size: 39px;
-                letter-spacing: -1.7px;
+                font-size: clamp(39px, 10vw, 55px);
+                letter-spacing: -2px;
             }
 
-            .tag-one {
-                right: -15px;
+            .hero-slide p {
+                font-size: 14px;
+                line-height: 1.9;
             }
 
-            .tag-two {
-                left: -15px;
+            .section {
+                padding: 80px 0;
             }
 
-            section.content-section {
-                padding: 75px 0;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .feature-card {
-                padding: 20px 16px;
+            .feature-card:nth-child(n) {
+                grid-column: span 12;
+                min-height: 230px;
             }
 
             .workflow-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 55px 22px;
             }
 
             .footer-inner {
                 flex-direction: column;
-                text-align: center;
-            }
-
-            .dash-bottom {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 430px) {
-            .brand {
-                font-size: 19px;
-            }
-
-            .hero-slide h1 {
-                font-size: 36px;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .dashboard {
-                padding: 14px;
-            }
-
-            .floating-tag {
-                font-size: 8px;
-                padding: 9px;
-            }
-
-            .stats-grid {
-                gap: 10px;
-            }
-
-            .stat-card {
-                padding: 19px 10px;
-            }
-
-            .workflow-grid {
-                gap: 5px;
-            }
-
-            .slider-counter {
-                display: none;
+                align-items: flex-start;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
+            *, *::before, *::after {
                 scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-
-            .ticker-track {
-                animation: none;
             }
         }
     </style>
@@ -1203,764 +1019,794 @@
 
 <body>
 
-    <!-- BACKGROUND -->
-    <div class="background-glow">
-        <div class="orb one"></div>
-        <div class="orb two"></div>
-        <div class="orb three"></div>
-    </div>
-
-    <div class="grid-bg"></div>
-
     <!-- NAVBAR -->
-    <header class="navbar">
+
+    <header class="navbar" id="navbar">
         <div class="container nav-inner">
 
             <a href="#beranda" class="brand">
-                <div class="brand-icon">✦</div>
-                <span class="brand-name">NEXORA</span>
+                <span class="brand-icon">N</span>
+                <span>
+                    NEXORA
+                    <small>DIGITAL TALENT ECOSYSTEM</small>
+                </span>
             </a>
 
             <nav class="nav-links" id="navLinks">
                 <a href="#beranda">Beranda</a>
-                <a href="#tentang">Tentang</a>
+                <a href="#tentang-nexora">Tentang</a>
                 <a href="#fitur">Fitur</a>
-                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#peluang">Peluang</a>
+                <a href="#mitra">Mitra</a>
             </nav>
 
             <div class="nav-actions">
-                @if (Route::has('login'))
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="btn btn-primary">
-                            Dashboard →
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-outline">
-                            Masuk
-                        </a>
-
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="btn btn-primary">
-                                Mulai Sekarang →
-                            </a>
-                        @endif
-                    @endauth
-                @else
-                    <a href="#fitur" class="btn btn-primary">
-                        Jelajahi NEXORA →
-                    </a>
-                @endif
+                <a href="{{ route('login') }}" class="btn btn-outline">Masuk</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">Daftar ↗</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
             </div>
-
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Buka menu" aria-expanded="false">☰</button>
 
         </div>
     </header>
 
-    <!-- MAIN -->
-    <main>
+    <!-- HERO SLIDER -->
 
-        <!-- HERO -->
-        <section class="hero" id="beranda">
-            <div class="container hero-grid">
+    <section class="hero" id="beranda">
 
-                <!-- HERO COPY + SLIDER -->
-                <div class="hero-copy">
+        <div class="hero-bg-slides">
 
-                    <div class="eyebrow">
-                        <span class="live-dot"></span>
-                        DIGITAL TALENT ECOSYSTEM
-                    </div>
-
-                    <div class="hero-slider" id="heroSlider">
-
-                        <!-- SLIDE 1 -->
-                        <div class="hero-slide active">
-                            <h1>
-                                Discover Your Talent.
-                                <span class="gradient-text">
-                                    Unlock Your Future.
-                                </span>
-                            </h1>
-
-                            <p class="hero-description">
-                                Kenali potensi, petakan kompetensi, dan temukan
-                                peluang karier terbaik. NEXORA menghubungkan
-                                talenta akademik dengan kebutuhan dunia industri
-                                melalui teknologi yang cerdas dan terintegrasi.
-                            </p>
-
-                            <div class="hero-buttons">
-                                @if (Route::has('register'))
-                                    <a href="{{ route('register') }}"
-                                       class="btn btn-primary">
-                                        Mulai Perjalanan →
-                                    </a>
-                                @else
-                                    <a href="#fitur" class="btn btn-primary">
-                                        Jelajahi Fitur →
-                                    </a>
-                                @endif
-
-                                <a href="#tentang" class="btn btn-outline">
-                                    Pelajari Lebih Lanjut
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- SLIDE 2 -->
-                        <div class="hero-slide">
-                            <h1>
-                                Your Skills.
-                                <span class="gradient-text">
-                                    Your Identity.
-                                </span>
-                            </h1>
-
-                            <p class="hero-description">
-                                Bangun identitas talenta digital melalui profil,
-                                portofolio, pengalaman, dan sertifikasi.
-                                Tampilkan kemampuanmu dalam satu platform
-                                yang profesional dan terintegrasi.
-                            </p>
-
-                            <div class="hero-buttons">
-                                <a href="#fitur" class="btn btn-primary">
-                                    Explore Talent Profile →
-                                </a>
-
-                                <a href="#cara-kerja" class="btn btn-outline">
-                                    Lihat Cara Kerja
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- SLIDE 3 -->
-                        <div class="hero-slide">
-                            <h1>
-                                Find Your Match.
-                                <span class="gradient-text">
-                                    Shape Tomorrow.
-                                </span>
-                            </h1>
-
-                            <p class="hero-description">
-                                Hubungkan kompetensi dengan peluang yang relevan.
-                                Temukan potensi terbaik melalui pemetaan kemampuan
-                                dan konsep smart talent matching.
-                            </p>
-
-                            <div class="hero-buttons">
-                                <a href="#fitur" class="btn btn-primary">
-                                    Discover Opportunities →
-                                </a>
-
-                                <a href="#tentang" class="btn btn-outline">
-                                    Explore NEXORA
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- SLIDER CONTROLS -->
-                    <div class="slider-controls">
-
-                        <button class="slider-arrow" id="prevSlide"
-                                aria-label="Slide sebelumnya">←</button>
-
-                        <div class="slider-dots">
-                            <button class="slider-dot active"
-                                    data-slide="0" aria-label="Slide 1"></button>
-
-                            <button class="slider-dot"
-                                    data-slide="1" aria-label="Slide 2"></button>
-
-                            <button class="slider-dot"
-                                    data-slide="2" aria-label="Slide 3"></button>
-                        </div>
-
-                        <button class="slider-arrow" id="nextSlide"
-                                aria-label="Slide berikutnya">→</button>
-
-                        <div class="slider-counter">
-                            <strong id="currentSlide">01</strong> / 03
-                        </div>
-
-                    </div>
-
-                    <div class="hero-progress">
-                        <span id="heroProgress"></span>
-                    </div>
-
-                    <div class="hero-note">
-                        <span>✦</span>
-                        <span>
-                            Smart Platform for
-                            <strong>Digital Talent Development</strong>
-                        </span>
-                    </div>
-
-                </div>
-
-                <!-- DASHBOARD ILUSTRASI -->
-                <div class="dashboard-scene">
-
-                    <div class="floating-tag tag-one">
-                        <span class="tag-icon">✦</span>
-                        Smart Talent Matching
-                    </div>
-
-                    <div class="dashboard">
-
-                        <div class="dash-top">
-                            <div>
-                                <div class="dash-title">Talent Overview</div>
-                                <div class="dash-subtitle">
-                                    Your digital talent dashboard
-                                </div>
-                            </div>
-
-                            <div class="dash-status">● Active</div>
-                        </div>
-
-                        <div class="profile-row">
-                            <div class="avatar">👨‍💻</div>
-
-                            <div>
-                                <div class="profile-name">Digital Talent</div>
-                                <div class="profile-role">
-                                    Student / Professional
-                                </div>
-                            </div>
-
-                            <div class="score">
-                                <strong>92%</strong>
-                                <span>Profile Score</span>
-                            </div>
-                        </div>
-
-                        <div class="dash-stats">
-
-                            <div class="stat-box">
-                                <small>Competencies</small>
-                                <strong>12</strong>
-                                <em>↑ Skills</em>
-                            </div>
-
-                            <div class="stat-box">
-                                <small>Portfolio</small>
-                                <strong>08</strong>
-                                <em>Verified</em>
-                            </div>
-
-                            <div class="stat-box">
-                                <small>Matches</small>
-                                <strong>24</strong>
-                                <em>Opportunities</em>
-                            </div>
-
-                        </div>
-
-                        <div class="dash-bottom">
-
-                            <div class="mini-panel">
-                                <h4>Competency Mapping</h4>
-
-                                <div class="bar-item">
-                                    <div class="bar-label">
-                                        <span>Technical</span>
-                                        <span>90%</span>
-                                    </div>
-
-                                    <div class="bar-track">
-                                        <div class="bar-fill"
-                                             style="width:90%"></div>
-                                    </div>
-                                </div>
-
-                                <div class="bar-item">
-                                    <div class="bar-label">
-                                        <span>Communication</span>
-                                        <span>80%</span>
-                                    </div>
-
-                                    <div class="bar-track">
-                                        <div class="bar-fill"
-                                             style="width:80%"></div>
-                                    </div>
-                                </div>
-
-                                <div class="bar-item">
-                                    <div class="bar-label">
-                                        <span>Leadership</span>
-                                        <span>75%</span>
-                                    </div>
-
-                                    <div class="bar-track">
-                                        <div class="bar-fill"
-                                             style="width:75%"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mini-panel">
-                                <h4>Smart Matching</h4>
-
-                                <div class="match-item">
-                                    <span>Software Developer</span>
-                                    <span class="match-percent">95%</span>
-                                </div>
-
-                                <div class="match-item">
-                                    <span>UI/UX Designer</span>
-                                    <span class="match-percent">88%</span>
-                                </div>
-
-                                <div class="match-item">
-                                    <span>Data Analyst</span>
-                                    <span class="match-percent">82%</span>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="floating-tag tag-two">
-                        <span class="tag-icon">✓</span>
-                        Competency Profile Ready
-                    </div>
-
-                </div>
-
+            <div class="hero-bg active"
+                style="background-image:url('https://images.pexels.com/photos/7644060/pexels-photo-7644060.jpeg?auto=compress&dpr=1&h=750&w=1260')">
             </div>
-        </section>
 
-        <!-- TICKER -->
-        <div class="ticker">
-            <div class="ticker-track">
-                <span><b>✦</b> DIGITAL TALENT</span>
-                <span><b>✦</b> COMPETENCY MAPPING</span>
-                <span><b>✦</b> SMART MATCHING</span>
-                <span><b>✦</b> CAREER DEVELOPMENT</span>
-                <span><b>✦</b> FUTURE INNOVATION</span>
-
-                <span><b>✦</b> DIGITAL TALENT</span>
-                <span><b>✦</b> COMPETENCY MAPPING</span>
-                <span><b>✦</b> SMART MATCHING</span>
-                <span><b>✦</b> CAREER DEVELOPMENT</span>
-                <span><b>✦</b> FUTURE INNOVATION</span>
+            <div class="hero-bg"
+                style="background-image:url('https://images.pexels.com/photos/7643742/pexels-photo-7643742.jpeg?auto=compress&dpr=1&h=750&w=1260')">
             </div>
+
+            <div class="hero-bg"
+                style="background-image:url('https://images.pexels.com/photos/22046266/pexels-photo-22046266/free-photo-of-office-workers-working-together-using-a-laptop.jpeg?auto=compress&dpr=1&h=750&w=1260')">
+            </div>
+
         </div>
 
-        <!-- TENTANG / STATISTIK -->
-        <section class="stats-section" id="tentang">
-            <div class="container">
+        <div class="hero-overlay"></div>
 
+        <div class="container hero-content-wrap">
+
+            <div class="hero-label">
+                <span class="pulse-dot"></span>
+                DIGITAL TALENT ECOSYSTEM
+            </div>
+
+            <div class="hero-slide active">
+                <h1>
+                    Your Career Starts Here.
+                    <span class="gradient-text">Find Your Future.</span>
+                </h1>
+
+                <p>
+                    Temukan peluang karier yang sesuai dengan kemampuanmu.
+                    Bangun profil profesional, tunjukkan potensimu, dan
+                    persiapkan langkah terbaik menuju dunia kerja bersama NEXORA.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ route('register') }}" class="btn btn-primary">
+                        Mulai Perjalanan ↗
+                    </a>
+
+                    <a href="#fitur" class="btn btn-outline">
+                        Jelajahi Fitur
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-slide">
+                <h1>
+                    Great Things Happen
+                    <span class="gradient-text">When We Connect.</span>
+                </h1>
+
+                <p>
+                    Kolaborasi membuka lebih banyak kesempatan.
+                    Hubungkan kemampuan, pengalaman, dan ide bersama
+                    ekosistem talenta yang terus berkembang.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ route('register') }}" class="btn btn-primary">
+                        Bangun Koneksi ↗
+                    </a>
+
+                    <a href="#alur" class="btn btn-outline">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-slide">
+                <h1>
+                    Turn Your Skills Into
+                    <span class="gradient-text">Real Opportunities.</span>
+                </h1>
+
+                <p>
+                    Kompetensi adalah awal dari sebuah perjalanan.
+                    Temukan peluang yang relevan, kembangkan kemampuan,
+                    dan wujudkan potensi profesionalmu bersama NEXORA.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ route('register') }}" class="btn btn-primary">
+                        Temukan Peluang ↗
+                    </a>
+
+                    <a href="#fitur" class="btn btn-outline">
+                        Lihat Fitur
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-controls">
+
+                <div class="hero-dots">
+                    <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+                    <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+                    <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+
+                <span class="hero-counter" id="heroCounter">01 / 03</span>
+
+                <div class="hero-arrows">
+                    <button class="round-btn" id="heroPrev" aria-label="Sebelumnya">←</button>
+                    <button class="round-btn" id="heroNext" aria-label="Berikutnya">→</button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span><b>✦</b> DIGITAL TALENT</span>
+            <span><b>✦</b> COMPETENCY MAPPING</span>
+            <span><b>✦</b> CAREER DEVELOPMENT</span>
+            <span><b>✦</b> SMART MATCHING</span>
+            <span><b>✦</b> FUTURE READY</span>
+
+            <span><b>✦</b> DIGITAL TALENT</span>
+            <span><b>✦</b> COMPETENCY MAPPING</span>
+            <span><b>✦</b> CAREER DEVELOPMENT</span>
+            <span><b>✦</b> SMART MATCHING</span>
+            <span><b>✦</b> FUTURE READY</span>
+        </div>
+    </div>
+
+
+    <!-- ABOUT NEXORA -->
+    <section class="intro-section" id="tentang-nexora">
+        <div class="container intro-grid">
+            <div class="intro-copy reveal">
+                <div class="section-label">ABOUT NEXORA</div>
+                <h2>Menghubungkan <span class="gradient-text">Talenta</span> dengan Masa Depan.</h2>
+                <p>NEXORA merupakan platform pengelolaan talenta dan peluang karier yang dirancang untuk mendukung mahasiswa serta alumni Pendidikan Ilmu Komputer UPI dalam mengenali kompetensi, membangun portofolio, dan menemukan peluang yang relevan dengan kebutuhan industri.</p>
+                <div class="intro-points">
+                    <div class="intro-point"><span>✦</span> Pengelolaan profil dan portofolio talenta dalam satu tempat.</div>
+                    <div class="intro-point"><span>✦</span> Pemetaan kompetensi berdasarkan kebutuhan dunia kerja.</div>
+                    <div class="intro-point"><span>✦</span> Penghubung mahasiswa, alumni, program studi, dan mitra industri.</div>
+                </div>
+                <a href="#fitur" class="btn btn-outline">Kenali Ekosistem NEXORA ↗</a>
+            </div>
+            <div class="intro-visual reveal" aria-label="Galeri kolaborasi dan pengembangan talenta">
+                <div class="intro-slides">
+                    <img class="intro-slide active" src="https://images.pexels.com/photos/3184436/pexels-photo-3184436.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tim bekerja sama dalam sebuah diskusi">
+                    <img class="intro-slide" src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Kolaborasi tim dalam lingkungan kerja">
+                    <img class="intro-slide" src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Diskusi dan kerja sama profesional">
+                </div>
+                <div class="visual-caption">
+                    <strong>Skills meet opportunities.</strong>
+                    <span>Kenali potensi, tunjukkan kemampuan, dan temukan peluang.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO IS NEXORA FOR -->
+    <section class="audience-section">
+        <div class="container">
+            <div class="section-heading reveal">
+                <div class="section-label">ONE CONNECTED ECOSYSTEM</div>
+                <h2>Satu Ekosistem, <span class="gradient-text">Tiga Peran Utama.</span></h2>
+                <p>NEXORA menghadirkan ruang kolaborasi dengan kebutuhan dan akses yang disesuaikan untuk setiap pengguna.</p>
+            </div>
+            <div class="audience-grid">
+                <article class="audience-card reveal"><div class="audience-icon">🎓</div><h3>Mahasiswa & Alumni</h3><p>Bangun profil talenta, dokumentasikan pengalaman, kelola portofolio, dan temukan peluang magang maupun pekerjaan.</p></article>
+                <article class="audience-card reveal"><div class="audience-icon">🏢</div><h3>Perusahaan & Mitra</h3><p>Publikasikan peluang, tentukan kompetensi yang dibutuhkan, dan temukan kandidat berdasarkan kecocokan profil.</p></article>
+                <article class="audience-card reveal"><div class="audience-icon">🏛️</div><h3>Admin Program Studi</h3><p>Kelola data talenta, verifikasi informasi, pantau aktivitas, dan dukung evaluasi perkembangan karier lulusan.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section features-section" id="fitur">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+                <div class="section-label">NEXORA ECOSYSTEM</div>
+
+                <h2>
+                    One Platform.
+                    <span class="gradient-text">Endless Possibilities.</span>
+                </h2>
+
+                <p>
+                    Semua kebutuhan pengembangan talenta dalam satu ekosistem
+                    digital yang terintegrasi, mulai dari pemetaan kompetensi
+                    hingga rekomendasi karier.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <!-- FEATURE 1 -->
+
+                <article class="feature-card reveal" data-index="01" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M19 8h2M20 7v2"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">IDENTITY SYSTEM</div>
+                    <h3>Digital Talent Profile</h3>
+                    <p>
+                        Membangun identitas digital talenta yang memuat
+                        informasi, pengalaman, kemampuan, dan potensi individu.
+                    </p>
+                </article>
+
+                <!-- FEATURE 2 -->
+
+                <article class="feature-card reveal" data-index="02" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="12" cy="12" r="1"/>
+                            <path d="m16 8 5-5"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">COMPETENCY SYSTEM</div>
+                    <h3>Competency Mapping</h3>
+                    <p>
+                        Memetakan kemampuan individu berdasarkan kompetensi
+                        dan kebutuhan dunia kerja.
+                    </p>
+                </article>
+
+                <!-- FEATURE 3 -->
+
+                <article class="feature-card reveal" data-index="03" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <path d="M3 11h18"/>
+                            <path d="M8 15h5"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">PORTFOLIO SYSTEM</div>
+                    <h3>Digital Portfolio</h3>
+                    <p>
+                        Mengelola karya, pengalaman, sertifikat, dan
+                        pencapaian dalam satu portofolio digital.
+                    </p>
+                </article>
+
+                <!-- FEATURE 4 -->
+
+                <article class="feature-card reveal" data-index="04" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">BUSINESS NETWORK</div>
+                    <h3>Company &amp; Job Management</h3>
+                    <p>
+                        Memfasilitasi perusahaan dan mitra dalam mengelola
+                        informasi perusahaan serta peluang pekerjaan.
+                    </p>
+                </article>
+
+                <!-- FEATURE 5 -->
+
+                <article class="feature-card reveal" data-index="05" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="3"/>
+                            <circle cx="19" cy="5" r="3"/>
+                            <circle cx="19" cy="19" r="3"/>
+                            <path d="m8 11 8-5M8 13l8 5"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">INTELLIGENT MATCHING</div>
+                    <h3>Smart Talent Matching</h3>
+                    <p>
+                        Membantu mencocokkan profil talenta dengan kebutuhan
+                        dan kualifikasi peluang karier.
+                    </p>
+                </article>
+
+                <!-- FEATURE 6 -->
+
+                <article class="feature-card reveal" data-index="06" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3v18h18"/>
+                            <path d="m7 14 4-4 3 3 6-7"/>
+                            <path d="M16 6h4v4"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">SKILL ANALYTICS</div>
+                    <h3>Skill Gap Analyzer</h3>
+                    <p>
+                        Mengidentifikasi kesenjangan antara kompetensi yang
+                        dimiliki dan kompetensi yang dibutuhkan.
+                    </p>
+                </article>
+
+                <!-- FEATURE 7 -->
+
+                <article class="feature-card reveal" data-index="07" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m14.5 9.5-5 5"/>
+                            <path d="m9.5 9.5 5 5"/>
+                            <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">CAREER INTELLIGENCE</div>
+                    <h3>Career Recommendation</h3>
+                    <p>
+                        Memberikan rekomendasi pengembangan diri dan peluang
+                        karier berdasarkan profil kompetensi.
+                    </p>
+                </article>
+
+                <!-- FEATURE 8 -->
+
+                <article class="feature-card reveal" data-index="08" role="button" tabindex="0" aria-label="Lihat detail fitur">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+                            <path d="M8 10h8M8 14h5"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-kicker">FEEDBACK & MONITORING</div>
+                    <h3>Feedback &amp; Resource Gap Monitor</h3>
+                    <p>
+                        Mendukung pemantauan umpan balik dan kebutuhan
+                        pengembangan sumber daya talenta.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- FEATURE DETAIL VIEW: tetap dalam satu halaman -->
+    <section class="feature-detail" id="featureDetail" aria-hidden="true">
+        <div class="detail-inner">
+            <button class="detail-back" id="detailBack" type="button">← Kembali ke semua fitur</button>
+            <div class="detail-number" id="detailNumber">FEATURE 01</div>
+            <div class="detail-icon" id="detailIcon"></div>
+            <h1 id="detailTitle"></h1>
+            <p class="detail-description" id="detailDescription"></p>
+            <div class="detail-info">
+                <h2>Peran fitur dalam NEXORA</h2>
+                <p id="detailInfo"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+
+    <section class="section workflow-section" id="alur">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+                <div class="section-label">HOW NEXORA WORKS</div>
+
+                <h2>
+                    Your Journey To
+                    <span class="gradient-text">Success.</span>
+                </h2>
+
+                <p>
+                    Perjalanan pengembangan talenta dimulai dari mengenali
+                    potensi hingga menemukan peluang yang tepat.
+                </p>
+            </div>
+
+            <div class="workflow-grid">
+
+                <article class="workflow-card reveal">
+                    <div class="workflow-number">01</div>
+                    <h3>Create Your Profile</h3>
+                    <p>
+                        Bangun identitas digital dan lengkapi informasi
+                        kemampuan serta pengalaman.
+                    </p>
+                </article>
+
+                <article class="workflow-card reveal">
+                    <div class="workflow-number">02</div>
+                    <h3>Discover Your Skills</h3>
+                    <p>
+                        Kenali kompetensi dan potensi melalui pemetaan
+                        kemampuan secara terstruktur.
+                    </p>
+                </article>
+
+                <article class="workflow-card reveal">
+                    <div class="workflow-number">03</div>
+                    <h3>Find Your Match</h3>
+                    <p>
+                        Temukan peluang karier yang sesuai dengan
+                        profil dan kompetensi.
+                    </p>
+                </article>
+
+                <article class="workflow-card reveal">
+                    <div class="workflow-number">04</div>
+                    <h3>Grow Your Future</h3>
+                    <p>
+                        Kembangkan kemampuan dan persiapkan diri
+                        menghadapi dunia kerja.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- OPPORTUNITIES PREVIEW -->
+    <section class="opportunity-section" id="peluang">
+        <div class="container">
+            <div class="opportunity-head">
                 <div class="section-heading reveal">
-                    <div class="section-label">ABOUT NEXORA</div>
-
-                    <h2>
-                        A New Way to
-                        <span class="gradient-text">Discover Talent.</span>
-                    </h2>
-
-                    <p>
-                        NEXORA merupakan konsep ekosistem digital untuk
-                        membantu pengembangan talenta melalui profil,
-                        pemetaan kompetensi, portofolio, dan pencocokan peluang.
-                    </p>
+                    <div class="section-label">CAREER OPPORTUNITIES</div>
+                    <h2>Explore Your <span class="gradient-text">Next Move.</span></h2>
+                    <p>Temukan gambaran peluang yang dapat diakses melalui ekosistem NEXORA.</p>
                 </div>
+                <a href="{{ route('login') }}" class="btn btn-outline">Lihat Semua Peluang ↗</a>
+            </div>
+            <div class="opportunity-grid">
+                <article class="opportunity-card reveal"><span class="opportunity-type">INTERNSHIP</span><h3>Software Developer Intern</h3><p>Kesempatan mengembangkan aplikasi dan berkolaborasi dalam tim pengembangan perangkat lunak.</p><div class="opportunity-meta"><span>Teknologi Informasi</span><span>Contoh tampilan</span></div></article>
+                <article class="opportunity-card reveal"><span class="opportunity-type">FULL-TIME</span><h3>Junior Web Developer</h3><p>Peluang bagi talenta pemula untuk menerapkan kemampuan pengembangan web pada proyek nyata.</p><div class="opportunity-meta"><span>Web Development</span><span>Contoh tampilan</span></div></article>
+                <article class="opportunity-card reveal"><span class="opportunity-type">PROJECT</span><h3>UI/UX Design Collaborator</h3><p>Kolaborasi dalam merancang pengalaman pengguna dan antarmuka produk digital.</p><div class="opportunity-meta"><span>UI/UX Design</span><span>Contoh tampilan</span></div></article>
+            </div>
+            <p class="opportunity-note">*Kartu di atas merupakan contoh konten antarmuka. Data lowongan aktual akan ditampilkan setelah modul lowongan terhubung ke database.</p>
+        </div>
+    </section>
 
-                <div class="stats-grid">
-
-                    <div class="stat-card reveal">
-                        <strong>01</strong>
-                        <p>Digital Talent Profile</p>
+    <!-- INDUSTRY PARTNERS -->
+    <section class="partners-section" id="mitra">
+        <div class="container">
+            <div class="partners-panel reveal">
+                <div>
+                    <div class="section-label">INDUSTRY CONNECTION</div>
+                    <h2>Build Connections.<br><span class="gradient-text">Create Opportunities.</span></h2>
+                    <p>NEXORA membuka ruang bagi perusahaan dan mitra industri untuk terhubung dengan talenta Pendidikan Ilmu Komputer melalui informasi kompetensi dan portofolio yang terstruktur.</p>
+                </div>
+                <div>
+                    <div class="partner-tags">
+                        <span>Technology Company</span><span>Software House</span><span>Startup</span><span>Education Partner</span><span>Digital Agency</span><span>Industry Partner</span>
                     </div>
-
-                    <div class="stat-card reveal">
-                        <strong>02</strong>
-                        <p>Competency Mapping</p>
-                    </div>
-
-                    <div class="stat-card reveal">
-                        <strong>03</strong>
-                        <p>Smart Talent Matching</p>
-                    </div>
-
-                    <div class="stat-card reveal">
-                        <strong>04</strong>
-                        <p>Career Development</p>
-                    </div>
-
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- FITUR -->
-        <section class="content-section features-section" id="fitur">
-            <div class="container">
+    <!-- ABOUT / CTA -->
 
-                <div class="section-heading reveal">
-                    <div class="section-label">NEXORA ECOSYSTEM</div>
+    <section class="cta-section" id="tentang">
 
-                    <h2>
-                        One Platform.
-                        <span class="gradient-text">
-                            Endless Possibilities.
-                        </span>
-                    </h2>
+        <div class="container">
 
-                    <p>
-                        Semua kebutuhan pengembangan talenta dalam satu
-                        ekosistem digital yang terintegrasi, mulai dari
-                        pemetaan kompetensi hingga rekomendasi karier.
-                    </p>
-                </div>
+            <div class="cta-box reveal">
 
-                <div class="features-grid">
+                <div class="section-label">YOUR FUTURE STARTS NOW</div>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">👤</div>
-                        <h3>Digital Talent Profile</h3>
-                        <p>
-                            Membangun identitas digital talenta yang memuat
-                            informasi, pengalaman, kemampuan, dan potensi individu.
-                        </p>
-                    </article>
+                <h2>
+                    Discover Your Potential.
+                    <span class="gradient-text">Create Your Future.</span>
+                </h2>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">🎯</div>
-                        <h3>Competency Mapping</h3>
-                        <p>
-                            Memetakan kemampuan individu berdasarkan kompetensi
-                            dan kebutuhan dunia kerja.
-                        </p>
-                    </article>
+                <p>
+                    Jadilah bagian dari ekosistem digital yang menghubungkan
+                    talenta, kompetensi, dan peluang karier dalam satu platform.
+                    Saatnya mengembangkan potensimu bersama NEXORA.
+                </p>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">📁</div>
-                        <h3>Digital Portfolio</h3>
-                        <p>
-                            Mengelola karya, pengalaman, sertifikat, dan
-                            pencapaian dalam satu portofolio digital.
-                        </p>
-                    </article>
+                <a href="{{ route('register') }}" class="btn btn-primary">
+                    Bergabung Sekarang ↗
+                </a>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">🏢</div>
-                        <h3>Company & Job Management</h3>
-                        <p>
-                            Memfasilitasi perusahaan dan mitra dalam mengelola
-                            informasi perusahaan serta peluang pekerjaan.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">🤖</div>
-                        <h3>Smart Talent Matching</h3>
-                        <p>
-                            Membantu mencocokkan profil talenta dengan
-                            kebutuhan dan kualifikasi peluang karier.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">📊</div>
-                        <h3>Skill Gap Analyzer</h3>
-                        <p>
-                            Mengidentifikasi kesenjangan antara kompetensi
-                            yang dimiliki dan kompetensi yang dibutuhkan.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">🚀</div>
-                        <h3>Career Recommendation</h3>
-                        <p>
-                            Memberikan rekomendasi pengembangan diri dan
-                            peluang karier berdasarkan profil kompetensi.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-icon">💡</div>
-                        <h3>Feedback & Resource Gap Monitor</h3>
-                        <p>
-                            Mendukung pemantauan umpan balik dan kebutuhan
-                            pengembangan sumber daya talenta.
-                        </p>
-                    </article>
-
-                </div>
             </div>
-        </section>
 
-        <!-- CARA KERJA -->
-        <section class="content-section" id="cara-kerja">
-            <div class="container">
-
-                <div class="section-heading reveal">
-                    <div class="section-label">HOW NEXORA WORKS</div>
-
-                    <h2>
-                        From Potential to
-                        <span class="gradient-text">Opportunity.</span>
-                    </h2>
-
-                    <p>
-                        Perjalanan pengembangan talenta melalui proses
-                        yang terarah, terukur, dan saling terhubung.
-                    </p>
-                </div>
-
-                <div class="workflow-grid">
-
-                    <div class="workflow-card reveal">
-                        <div class="workflow-number">01</div>
-                        <h3>Build Profile</h3>
-                        <p>
-                            Buat profil digital dan kenali potensi diri.
-                        </p>
-                    </div>
-
-                    <div class="workflow-card reveal">
-                        <div class="workflow-number">02</div>
-                        <h3>Map Competency</h3>
-                        <p>
-                            Identifikasi dan petakan kompetensi yang dimiliki.
-                        </p>
-                    </div>
-
-                    <div class="workflow-card reveal">
-                        <div class="workflow-number">03</div>
-                        <h3>Find Matching</h3>
-                        <p>
-                            Temukan peluang yang sesuai dengan kompetensi.
-                        </p>
-                    </div>
-
-                    <div class="workflow-card reveal">
-                        <div class="workflow-number">04</div>
-                        <h3>Grow Your Future</h3>
-                        <p>
-                            Kembangkan kemampuan dan raih peluang karier.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section class="cta-section">
-            <div class="container">
-
-                <div class="cta-box reveal">
-
-                    <div class="section-label">
-                        YOUR FUTURE STARTS HERE
-                    </div>
-
-                    <h2>
-                        Ready to Unlock
-                        <span class="gradient-text">Your Potential?</span>
-                    </h2>
-
-                    <p>
-                        Bangun profil talenta, kembangkan kompetensi,
-                        dan temukan peluang masa depan bersama NEXORA.
-                    </p>
-
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                           class="btn btn-primary">
-                            Join NEXORA Now →
-                        </a>
-                    @else
-                        <a href="#fitur" class="btn btn-primary">
-                            Explore NEXORA →
-                        </a>
-                    @endif
-
-                </div>
-            </div>
-        </section>
-
-    </main>
+        </div>
+    </section>
 
     <!-- FOOTER -->
-    <footer>
+
+    <footer class="footer">
+
         <div class="container footer-inner">
 
             <a href="#beranda" class="brand">
-                <div class="brand-icon">✦</div>
-                <span class="brand-name">NEXORA</span>
+                <span class="brand-icon">N</span>
+                <span>
+                    NEXORA
+                    <small>DIGITAL TALENT ECOSYSTEM</small>
+                </span>
             </a>
 
             <p>
-                © {{ date('Y') }} PILKOM NEXORA. All Rights Reserved.
+                © {{ date('Y') }} NEXORA. All Rights Reserved.
             </p>
 
             <div class="footer-links">
-                <a href="#beranda">Dashboard</a>
-                <a href="#fitur">Features</a>
-                <a href="#cara-kerja">About</a>
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang-nexora">Tentang</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#peluang">Peluang</a>
             </div>
 
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
+        /* NAVBAR SCROLL */
 
-        // MOBILE MENU
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', function () {
+            navbar.classList.toggle('scrolled', window.scrollY > 30);
+        });
+
+
+        /* MOBILE MENU */
+
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
 
         menuToggle.addEventListener('click', function () {
-            navLinks.classList.toggle('active');
+            navLinks.classList.toggle('open');
 
-            const isOpen = navLinks.classList.contains('active');
-
-            menuToggle.textContent = isOpen ? '✕' : '☰';
-            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.textContent =
+                navLinks.classList.contains('open') ? '✕' : '☰';
         });
 
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+        navLinks.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinks.classList.remove('open');
                 menuToggle.textContent = '☰';
-                menuToggle.setAttribute('aria-expanded', 'false');
             });
         });
 
 
-        // HERO SLIDER
-        const slides = document.querySelectorAll('.hero-slide');
-        const dots = document.querySelectorAll('.slider-dot');
-        const currentSlide = document.getElementById('currentSlide');
-        const progress = document.getElementById('heroProgress');
+        /* ABOUT NEXORA: AUTOMATIC IMAGE SLIDER */
+        const introSlides = Array.from(document.querySelectorAll('.intro-slide'));
+        let introSlideIndex = 0;
 
-        const nextButton = document.getElementById('nextSlide');
-        const prevButton = document.getElementById('prevSlide');
+        if (introSlides.length > 1) {
+            window.setInterval(function () {
+                introSlides[introSlideIndex].classList.remove('active');
+                introSlideIndex = (introSlideIndex + 1) % introSlides.length;
+                introSlides[introSlideIndex].classList.add('active');
+            }, 4500);
+        }
 
-        const sliderDuration = 5000;
-        const reduceMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches;
 
-        let activeSlide = 0;
-        let sliderTimer = null;
+        /* HERO SLIDER WITH ANIMATION */
 
-        function showSlide(index) {
-            activeSlide = (index + slides.length) % slides.length;
+        const heroSlides = Array.from(
+            document.querySelectorAll('.hero-slide')
+        );
 
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('active', i === activeSlide);
+        const heroBackgrounds = Array.from(
+            document.querySelectorAll('.hero-bg')
+        );
+
+        const heroDots = Array.from(
+            document.querySelectorAll('.hero-dot')
+        );
+
+        const heroCounter = document.getElementById('heroCounter');
+
+        const heroSection = document.querySelector('.hero');
+
+        let heroIndex = 0;
+        let heroTimer;
+
+        function showHero(index) {
+
+            heroIndex = (index + heroSlides.length) % heroSlides.length;
+
+            heroSlides.forEach(function (slide, i) {
+                slide.classList.toggle('active', i === heroIndex);
             });
 
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === activeSlide);
+            heroBackgrounds.forEach(function (background, i) {
+                background.classList.toggle('active', i === heroIndex);
             });
 
-            currentSlide.textContent =
-                String(activeSlide + 1).padStart(2, '0');
+            heroDots.forEach(function (dot, i) {
+                dot.classList.toggle('active', i === heroIndex);
+            });
 
-            // Reset progress bar
-            progress.classList.remove('run');
-            void progress.offsetWidth;
-
-            if (!reduceMotion) {
-                progress.classList.add('run');
-            }
+            heroCounter.textContent =
+                String(heroIndex + 1).padStart(2, '0') + ' / ' +
+                String(heroSlides.length).padStart(2, '0');
         }
 
-        function nextSlide() {
-            showSlide(activeSlide + 1);
+        function startHeroTimer() {
+
+            clearInterval(heroTimer);
+
+            heroTimer = setInterval(function () {
+                showHero(heroIndex + 1);
+            }, 6500);
         }
 
-        function previousSlide() {
-            showSlide(activeSlide - 1);
-        }
-
-        function startSlider() {
-            clearInterval(sliderTimer);
-
-            if (!reduceMotion) {
-                sliderTimer = setInterval(nextSlide, sliderDuration);
-            }
-        }
-
-        nextButton.addEventListener('click', () => {
-            nextSlide();
-            startSlider();
+        document.getElementById('heroNext').addEventListener('click', function () {
+            showHero(heroIndex + 1);
+            startHeroTimer();
         });
 
-        prevButton.addEventListener('click', () => {
-            previousSlide();
-            startSlider();
+        document.getElementById('heroPrev').addEventListener('click', function () {
+            showHero(heroIndex - 1);
+            startHeroTimer();
         });
 
-        dots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                showSlide(Number(dot.dataset.slide));
-                startSlider();
+        heroDots.forEach(function (dot, i) {
+            dot.addEventListener('click', function () {
+                showHero(i);
+                startHeroTimer();
             });
         });
 
-        // Pause autoplay saat tab tidak aktif
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                clearInterval(sliderTimer);
-            } else {
-                startSlider();
-            }
+        /* PAUSE AUTO SLIDER WHEN HOVER */
+
+        heroSection.addEventListener('mouseenter', function () {
+            clearInterval(heroTimer);
         });
 
-        showSlide(0);
-        startSlider();
+        heroSection.addEventListener('mouseleave', function () {
+            startHeroTimer();
+        });
+
+        startHeroTimer();
 
 
-        // SCROLL REVEAL
-        const revealElements = document.querySelectorAll('.reveal');
 
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('show');
-                        observer.unobserve(entry.target);
-                    }
+
+        /* FEATURE DETAIL: FADE + SLIDE TRANSITION */
+        const featureDetail = document.getElementById('featureDetail');
+        const detailBack = document.getElementById('detailBack');
+        const detailNumber = document.getElementById('detailNumber');
+        const detailIcon = document.getElementById('detailIcon');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailDescription = document.getElementById('detailDescription');
+        const detailInfo = document.getElementById('detailInfo');
+        const featureCards = document.querySelectorAll('.feature-card');
+
+        const featureDetails = [
+            ['Digital Talent Profile', 'Membangun identitas digital talenta yang memuat informasi, pengalaman, kemampuan, dan potensi individu.', 'Mahasiswa dan alumni dapat menyusun profil profesional sebagai gambaran kemampuan dan pengalaman yang dimiliki.'],
+            ['Competency Mapping', 'Memetakan kemampuan individu berdasarkan kompetensi dan kebutuhan dunia kerja.', 'Pemetaan membantu pengguna memahami kompetensi yang sudah dikuasai serta keterampilan yang relevan dengan bidang karier yang dituju.'],
+            ['Digital Portfolio', 'Mengelola karya, pengalaman, sertifikat, dan pencapaian dalam satu portofolio digital.', 'Portofolio menjadi tempat terpusat untuk menampilkan bukti pengalaman dan hasil karya kepada perusahaan atau mitra industri.'],
+            ['Company & Job Management', 'Memfasilitasi perusahaan dan mitra dalam mengelola informasi perusahaan serta peluang pekerjaan.', 'Perusahaan dapat memperkenalkan profil organisasi, mempublikasikan lowongan, dan menjelaskan kompetensi yang dibutuhkan.'],
+            ['Smart Talent Matching', 'Membantu mencocokkan profil talenta dengan kebutuhan dan kualifikasi peluang karier.', 'Sistem membandingkan kompetensi pada profil pengguna dengan persyaratan lowongan untuk menampilkan tingkat kecocokan.'],
+            ['Skill Gap Analyzer', 'Mengidentifikasi kesenjangan antara kompetensi yang dimiliki dan kompetensi yang dibutuhkan.', 'Pengguna dapat mengetahui keterampilan yang masih perlu dikembangkan berdasarkan persyaratan peluang yang diminati.'],
+            ['Career Recommendation', 'Memberikan rekomendasi pengembangan diri dan peluang karier berdasarkan profil kompetensi.', 'Rekomendasi membantu pengguna menemukan peluang yang relevan sekaligus menentukan arah pengembangan kompetensi berikutnya.'],
+            ['Feedback & Resource Gap Monitor', 'Mendukung pemantauan umpan balik dan kebutuhan pengembangan sumber daya talenta.', 'Masukan dan kebutuhan pengembangan dapat dipantau sebagai bahan evaluasi agar ekosistem talenta terus berkembang.']
+        ];
+
+        function openFeatureDetail(card, index) {
+            const data = featureDetails[index];
+            if (!data) return;
+
+            detailNumber.textContent = 'FEATURE ' + String(index + 1).padStart(2, '0');
+            detailIcon.innerHTML = card.querySelector('.feature-icon').innerHTML;
+            detailTitle.textContent = data[0];
+            detailDescription.textContent = data[1];
+            detailInfo.textContent = data[2];
+
+            featureDetail.classList.add('active');
+            featureDetail.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    featureDetail.classList.add('show');
                 });
-            }, {
-                threshold: 0.12
-            });
-
-            revealElements.forEach(element => {
-                observer.observe(element);
-            });
-
-        } else {
-            revealElements.forEach(element => {
-                element.classList.add('show');
             });
         }
 
+        function closeFeatureDetail() {
+            featureDetail.classList.remove('show');
+            featureDetail.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            setTimeout(function () {
+                featureDetail.classList.remove('active');
+                document.getElementById('fitur').scrollIntoView({ behavior: 'smooth' });
+            }, 480);
+        }
 
-        // NAVBAR SCROLL EFFECT
-        const navbar = document.querySelector('.navbar');
+        featureCards.forEach(function (card, index) {
+            card.addEventListener('click', function () {
+                openFeatureDetail(card, index);
+            });
+            card.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openFeatureDetail(card, index);
+                }
+            });
+        });
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 40) {
-                navbar.style.background = 'rgba(8,13,28,.94)';
-                navbar.style.boxShadow = '0 8px 30px rgba(0,0,0,.2)';
-            } else {
-                navbar.style.background = 'rgba(8,13,28,.72)';
-                navbar.style.boxShadow = 'none';
+        detailBack.addEventListener('click', closeFeatureDetail);
+
+
+        /* SCROLL REVEAL */
+
+        const revealObserver = new IntersectionObserver(
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
             }
+        );
+
+        document.querySelectorAll('.reveal').forEach(function (element) {
+            revealObserver.observe(element);
+        });
+
+
+        /* STAGGER FEATURE ANIMATION */
+
+        document.querySelectorAll('.feature-card').forEach(function (card, i) {
+            card.style.transitionDelay = (i % 4) * 70 + 'ms';
         });
 
     </script>
