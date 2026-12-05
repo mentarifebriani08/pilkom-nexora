@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Models;
@@ -30,21 +29,23 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    // Memeriksa apakah pengguna adalah Admin Prodi
     public function isAdminProdi(): bool
     {
         return $this->role === 'admin_prodi';
     }
 
-    // Memeriksa apakah pengguna adalah Talenta
     public function isTalenta(): bool
     {
         return $this->role === 'talenta';
     }
 
-    // Memeriksa apakah pengguna adalah Perusahaan
     public function isPerusahaan(): bool
     {
         return $this->role === 'perusahaan';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin_prodi';
     }
 }
