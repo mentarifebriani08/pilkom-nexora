@@ -22,7 +22,7 @@
         class="min-h-screen"
         x-data="{
             open: false,
-            sidebarClosed: localStorage.getItem('nexora-sidebar-closed') === 'true',
+            sidebarClosed: false,
             toggleSidebar() {
                 this.sidebarClosed = !this.sidebarClosed;
                 localStorage.setItem('nexora-sidebar-closed', this.sidebarClosed);
@@ -41,7 +41,7 @@
 
         <main
             class="pt-0 lg:pt-20 min-h-screen transition-all duration-300 ease-in-out"
-            :class="sidebarClosed ? 'lg:ml-0' : 'lg:ml-[265px]'">
+            :class="sidebarClosed ? 'lg:ml-0' : 'lg:ml-[265px]'"
 
             {{ $slot }}
 

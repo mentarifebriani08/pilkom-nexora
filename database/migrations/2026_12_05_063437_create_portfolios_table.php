@@ -13,8 +13,8 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('talent_profile_id')
-                  ->constrained('talent_profiles')
-                  ->cascadeOnDelete();
+                ->constrained('talent_profiles')
+                ->cascadeOnDelete();
 
             $table->string('judul');
             $table->string('kategori')->nullable();

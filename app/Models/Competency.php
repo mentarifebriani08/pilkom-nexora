@@ -1,6 +1,4 @@
-
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +16,7 @@ class Competency extends Model
         'deskripsi',
     ];
 
+    // Relasi kompetensi dengan banyak talenta
     public function talentProfiles(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -27,11 +26,13 @@ class Competency extends Model
          ->withTimestamps();
     }
 
+    // Relasi kompetensi dengan data pemetaan talenta
     public function talentCompetencies(): HasMany
     {
         return $this->hasMany(TalentCompetency::class);
     }
 
+    // Relasi kompetensi dengan persyaratan lowongan
     public function vacancyCompetencies(): HasMany
     {
         return $this->hasMany(VacancyCompetency::class);
