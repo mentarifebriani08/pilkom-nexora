@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 
 class CompanyController extends Controller
 {
@@ -17,13 +16,11 @@ class CompanyController extends Controller
         );
     }
 
-    private function getOwnCompany(): Company
+    private function getCompany(): Company
     {
-        $company = Company::where('user_id', Auth::id())->first();
+        $this->checkCompanyRole();
 
-        abort_unless($company, 404, 'Profil perusahaan belum tersedia.');
-
-        return $company;
+        return Company::where('user_id', Auth::id())->firstOrFail();
     }
 
     public function index()
@@ -39,10 +36,10 @@ class CompanyController extends Controller
     {
         $this->checkCompanyRole();
 
-        $existingCompany = Company::where('user_id', Auth::id())->exists();
-
-        if ($existingCompany) {
-            return redirect()->route('companies.index');
+        if (Company::where('user_id', Auth::id())->exists()) {
+            return redirect()
+                ->route('companies.index')
+                ->with('info', 'Profil perusahaan sudah tersedia.');
         }
 
         return view('companies.create');
@@ -53,7 +50,8 @@ class CompanyController extends Controller
         $this->checkCompanyRole();
 
         if (Company::where('user_id', Auth::id())->exists()) {
-            return redirect()->route('companies.index')
+            return redirect()
+                ->route('companies.index')
                 ->with('error', 'Profil perusahaan sudah tersedia.');
         }
 
@@ -71,24 +69,21 @@ class CompanyController extends Controller
 
         Company::create($validated);
 
-        return redirect()->route('companies.index')
+        return redirect()
+            ->route('companies.index')
             ->with('success', 'Profil perusahaan berhasil dibuat.');
     }
 
     public function edit()
     {
-        $this->checkCompanyRole();
-
-        $company = $this->getOwnCompany();
+        $company = $this->getCompany();
 
         return view('companies.edit', compact('company'));
     }
 
     public function update(Request $request)
     {
-        $this->checkCompanyRole();
-
-        $company = $this->getOwnCompany();
+        $company = $this->getCompany();
 
         $validated = $request->validate([
             'nama_perusahaan' => 'required|string|max:255',
@@ -101,18 +96,19 @@ class CompanyController extends Controller
 
         $company->update($validated);
 
-        return redirect()->route('companies.index')
+        return redirect()
+            ->route('companies.index')
             ->with('success', 'Profil perusahaan berhasil diperbarui.');
     }
 
     public function destroy()
     {
-        $this->checkCompanyRole();
+        $company = $this->getCompany();
 
-        $company = $this->getOwnCompany();
         $company->delete();
 
-        return redirect()->route('dashboard')
+        return redirect()
+            ->route('dashboard')
             ->with('success', 'Profil perusahaan berhasil dihapus.');
     }
 }
