@@ -36,8 +36,8 @@
                 'section' => 'MENU UTAMA',
                 'items' => [
                     ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'dashboard'],
-                    ['label' => 'Profil Perusahaan', 'icon' => 'building', 'route' => null],
-                    ['label' => 'Kelola Lowongan', 'icon' => 'briefcase', 'route' => null],
+                    ['label' => 'Profil Perusahaan', 'icon' => 'building', 'route' => 'companies.index'],
+                    ['label' => 'Kelola Lowongan', 'icon' => 'briefcase', 'route' => 'vacancies.index'],
                     ['label' => 'Pelamar', 'icon' => 'users', 'route' => null],
                     ['label' => 'Talent Matching', 'icon' => 'target', 'route' => null],
                 ],
@@ -80,16 +80,12 @@
 
     <!-- SIDEBAR DESKTOP -->
     <aside
-        class="hidden lg:flex fixed inset-y-0 left-0 w-[265px] flex-col
-               bg-[#123d32] text-white shadow-2xl
-               transition-transform duration-300 ease-in-out"
+        class="hidden lg:flex fixed inset-y-0 left-0 w-[265px] flex-col bg-[#123d32] text-white shadow-2xl transition-transform duration-300 ease-in-out"
         :class="sidebarClosed ? '-translate-x-full' : 'translate-x-0'">
 
         <!-- BRAND -->
         <div class="h-[88px] px-6 flex items-center gap-3 border-b border-white/10 shrink-0">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lime-300 to-lime-500
-                        flex items-center justify-center text-[#123d32]
-                        font-extrabold text-xl shadow-lg shrink-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lime-300 to-lime-500 flex items-center justify-center text-[#123d32] font-extrabold text-xl shadow-lg shrink-0">
                 N
             </div>
 
@@ -100,13 +96,10 @@
                 </p>
             </div>
 
-            <button @click="toggleSidebar()" type="button"
-                    title="Tutup sidebar"
-                    class="ml-auto w-9 h-9 rounded-xl flex items-center justify-center
-                           text-white/80 hover:text-white hover:bg-white/10 transition">
+            <button @click="toggleSidebar()" type="button" title="Tutup sidebar"
+                    class="ml-auto w-9 h-9 rounded-xl flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </button>
         </div>
@@ -115,8 +108,7 @@
         <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-7">
 
             @foreach ($currentMenus as $group)
-                <p class="px-3 mb-4 mt-5 first:mt-0 text-[10px] font-extrabold
-                          tracking-[2px] text-lime-300/90 uppercase">
+                <p class="px-3 mb-4 mt-5 first:mt-0 text-[10px] font-extrabold tracking-[2px] text-lime-300/90 uppercase">
                     {{ $group['section'] }}
                 </p>
 
@@ -124,40 +116,32 @@
                     @foreach ($group['items'] as $item)
                         @php
                             $active = $item['route'] && request()->routeIs($item['route']);
+                            $routeExists = $item['route'] && \Illuminate\Support\Facades\Route::has($item['route']);
                         @endphp
 
-                        @if ($item['route'] && \Illuminate\Support\Facades\Route::has($item['route']))
+                        @if ($routeExists)
                             <a href="{{ route($item['route']) }}"
-                               class="group flex items-center gap-3 px-4 py-3.5 rounded-xl
-                                      text-sm transition
-                                      {{ $active
-                                          ? 'bg-white/15 border border-white/10 text-white font-bold shadow-sm'
-                                          : 'text-white/75 hover:text-white hover:bg-white/10 font-semibold' }}">
+                               class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm transition
+                               {{ $active ? 'bg-white/15 border border-white/10 text-white font-bold shadow-sm' : 'text-white/75 hover:text-white hover:bg-white/10 font-semibold' }}">
 
                                 <svg class="w-5 h-5 shrink-0 {{ $active ? 'text-lime-300' : 'text-white/65 group-hover:text-lime-300' }}"
                                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                          stroke-width="1.8"
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                           d="{{ $icons[$item['icon']] ?? $icons['home'] }}"/>
                                 </svg>
 
                                 <span>{{ $item['label'] }}</span>
                             </a>
                         @else
-                            <div class="flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl
-                                        text-sm font-semibold text-white/45 cursor-not-allowed">
+                            <div class="flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl text-sm font-semibold text-white/45 cursor-not-allowed">
                                 <div class="flex items-center gap-3">
-                                    <svg class="w-5 h-5 shrink-0" fill="none"
-                                         stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                              stroke-width="1.8"
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                               d="{{ $icons[$item['icon']] ?? $icons['home'] }}"/>
                                     </svg>
                                     <span>{{ $item['label'] }}</span>
                                 </div>
-                                <span class="text-[9px] uppercase tracking-wider text-lime-300/70">
-                                    Soon
-                                </span>
+                                <span class="text-[9px] uppercase tracking-wider text-lime-300/70">Soon</span>
                             </div>
                         @endif
                     @endforeach
@@ -169,11 +153,9 @@
         <!-- USER PROFILE -->
         <div class="p-4 border-t border-white/10 shrink-0">
             <a href="{{ route('profile.edit') }}"
-               class="flex items-center gap-3 p-3 rounded-xl bg-white/5
-                      hover:bg-white/10 transition">
+               class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
 
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-lime-300 to-lime-500
-                            text-[#123d32] flex items-center justify-center font-extrabold shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-lime-300 to-lime-500 text-[#123d32] flex items-center justify-center font-extrabold shrink-0">
                     {{ strtoupper(substr($userName, 0, 1)) }}
                 </div>
 
@@ -188,13 +170,9 @@
             <form method="POST" action="{{ route('logout') }}" class="mt-3">
                 @csrf
                 <button type="submit"
-                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl
-                               text-sm font-bold text-white/75
-                               hover:bg-red-500/15 hover:text-red-200 transition">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor"
-                         viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                              stroke-width="1.8"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-white/75 hover:bg-red-500/15 hover:text-red-200 transition">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                               d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
                     </svg>
                     <span>Keluar</span>
@@ -205,23 +183,16 @@
 
     <!-- OPEN SIDEBAR BUTTON -->
     <button x-show="sidebarClosed" x-transition
-            @click="toggleSidebar()" type="button"
-            title="Buka sidebar"
-            class="hidden lg:flex fixed top-5 left-5 z-[60]
-                   w-11 h-11 rounded-xl items-center justify-center
-                   bg-[#123d32] text-white shadow-lg hover:bg-[#176044] transition">
+            @click="toggleSidebar()" type="button" title="Buka sidebar"
+            class="hidden lg:flex fixed top-5 left-5 z-[60] w-11 h-11 rounded-xl items-center justify-center bg-[#123d32] text-white shadow-lg hover:bg-[#176044] transition">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                  stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
     </button>
 
     <!-- DESKTOP HEADER -->
     <header
-        class="hidden lg:flex fixed top-0 right-0 h-[88px]
-               bg-white/95 backdrop-blur-md border-b border-[#e3eee6]
-               items-center justify-between px-8 z-40
-               transition-all duration-300 ease-in-out"
+        class="hidden lg:flex fixed top-0 right-0 h-[88px] bg-white/95 backdrop-blur-md border-b border-[#e3eee6] items-center justify-between px-8 z-40 transition-all duration-300 ease-in-out"
         :class="sidebarClosed ? 'left-0' : 'left-[265px]'">
 
         <div>
@@ -240,20 +211,17 @@
                     {{ str_replace('_', ' ', $role) }}
                 </p>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-[#e7f1e9] text-[#176044]
-                        flex items-center justify-center font-extrabold">
+            <div class="w-10 h-10 rounded-xl bg-[#e7f1e9] text-[#176044] flex items-center justify-center font-extrabold">
                 {{ strtoupper(substr($userName, 0, 1)) }}
             </div>
         </div>
     </header>
 
     <!-- MOBILE HEADER -->
-    <div class="lg:hidden flex items-center justify-between
-                bg-[#123d32] text-white px-5 py-4">
+    <div class="lg:hidden flex items-center justify-between bg-[#123d32] text-white px-5 py-4">
 
         <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-lime-400 text-[#123d32]
-                        flex items-center justify-center font-extrabold">
+            <div class="w-9 h-9 rounded-xl bg-lime-400 text-[#123d32] flex items-center justify-center font-extrabold">
                 N
             </div>
             <div>
@@ -265,8 +233,7 @@
         <button @click="open = true" type="button"
                 class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/10">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                      stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </button>
     </div>
@@ -284,8 +251,7 @@
             <button @click="open = false" type="button"
                     class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
@@ -296,14 +262,18 @@
             </p>
 
             @foreach ($group['items'] as $item)
-                @if ($item['route'] && \Illuminate\Support\Facades\Route::has($item['route']))
+                @php
+                    $routeExists = $item['route'] && \Illuminate\Support\Facades\Route::has($item['route']);
+                @endphp
+
+                @if ($routeExists)
                     <a href="{{ route($item['route']) }}"
-                       class="flex items-center gap-3 py-4 border-b border-white/10 font-semibold text-white">
-                        {{ $item['label'] }}
+                       class="flex items-center justify-between py-4 border-b border-white/10 font-semibold text-white">
+                        <span>{{ $item['label'] }}</span>
+                        <span class="text-lime-300">›</span>
                     </a>
                 @else
-                    <div class="flex items-center justify-between py-4 border-b border-white/10
-                                text-white/50 font-semibold">
+                    <div class="flex items-center justify-between py-4 border-b border-white/10 text-white/50 font-semibold">
                         <span>{{ $item['label'] }}</span>
                         <span class="text-[9px] text-lime-300/70">Soon</span>
                     </div>

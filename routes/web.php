@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,22 +7,12 @@ use App\Http\Controllers\TalentProfileController;
 use App\Http\Controllers\CompetencyController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\CertificationController;
-
-/*
-|--------------------------------------------------------------------------
-| Halaman Utama
-|--------------------------------------------------------------------------
-*/
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\JobVacancyController;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-/*
-|--------------------------------------------------------------------------
-| Dashboard
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/dashboard', function () {
     $user = auth()->user();
@@ -35,18 +24,9 @@ Route::get('/dashboard', function () {
     };
 })->middleware(['auth'])->name('dashboard');
 
-/*
-|--------------------------------------------------------------------------
-| Route Pengguna yang Sudah Login
-|--------------------------------------------------------------------------
-*/
-
 Route::middleware('auth')->group(function () {
 
-    /*
-    | Profile Akun
-    */
-
+    // PROFILE
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -56,44 +36,44 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-
-    /*
-    | Profil Talenta
-    */
-
+    // TALENT PROFILE
     Route::resource('talent-profile', TalentProfileController::class)
         ->only(['index', 'create', 'store', 'edit', 'update']);
 
-
-    /*
-    | Competency Mapping
-    */
-
+    // COMPETENCIES
     Route::resource('competencies', CompetencyController::class)
         ->except(['show']);
 
-
-    /*
-    | Digital Portfolio
-    */
-
+    // PORTFOLIOS
     Route::resource('portfolios', PortfolioController::class)
         ->except(['show']);
 
-
-    /*
-    | Certifications
-    */
-
+    // CERTIFICATIONS
     Route::resource('certifications', CertificationController::class)
         ->except(['show']);
 
+    // COMPANIES
+    Route::get('/companies', [CompanyController::class, 'index'])
+        ->name('companies.index');
+
+    Route::get('/companies/create', [CompanyController::class, 'create'])
+        ->name('companies.create');
+
+    Route::post('/companies', [CompanyController::class, 'store'])
+        ->name('companies.store');
+
+    Route::get('/companies/edit', [CompanyController::class, 'edit'])
+        ->name('companies.edit');
+
+    Route::put('/companies', [CompanyController::class, 'update'])
+        ->name('companies.update');
+
+    Route::delete('/companies', [CompanyController::class, 'destroy'])
+        ->name('companies.destroy');
+
+    // JOB VACANCIES
+    Route::resource('vacancies', JobVacancyController::class)
+        ->except(['show']);
 });
 
-/*
-|--------------------------------------------------------------------------
-| Authentication Routes
-|--------------------------------------------------------------------------
-*/
-
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

@@ -21,10 +21,8 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email -->
         <div>
             <x-input-label for="email" value="Email Address" />
-
             <x-text-input
                 id="email"
                 class="block mt-1 w-full"
@@ -36,14 +34,11 @@
                 autocomplete="username"
                 placeholder="nama@email.com"
             />
-
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
         <div class="mt-4">
             <x-input-label for="password" value="Password" />
-
             <x-text-input
                 id="password"
                 class="block mt-1 w-full"
@@ -53,11 +48,9 @@
                 autocomplete="current-password"
                 placeholder="Masukkan password"
             />
-
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input
@@ -67,48 +60,37 @@
                     style="color:#789c32;"
                     name="remember"
                 >
-
-                <span class="ms-2 text-sm text-gray-600">
-                    Remember me
-                </span>
+                <span class="ms-2 text-sm text-gray-600">Remember me</span>
             </label>
         </div>
 
         <div class="flex items-center justify-between mt-6">
             @if (Route::has('password.request'))
-                <a
-                    href="{{ route('password.request') }}"
-                    class="text-sm font-semibold hover:underline"
-                    style="color:#789c32;"
-                >
+                <a href="{{ route('password.request') }}"
+                   class="text-sm font-semibold hover:underline"
+                   style="color:#789c32;">
                     Forgot password?
                 </a>
             @endif
 
-            <x-primary-button
-                class="ms-3"
-                style="background:#183c2d;"
-            >
-                Sign In →
+            <x-primary-button class="ms-3" style="background:#183c2d;">
+                Sign In &rarr;
             </x-primary-button>
         </div>
     </form>
 
-    <div class="text-center mt-7 text-sm text-gray-500">
+    <div class="mt-6 text-center text-sm text-gray-600">
         Don't have an account?
-
-        <a
-            href="{{ route('register') }}"
-            class="font-bold"
-            style="color:#789c32;"
-        >
+        <a href="{{ route('register') }}"
+           class="font-bold"
+           style="color:#789c32;">
             Create Account
         </a>
     </div>
 
     <div class="text-center mt-6">
         <a href="/" class="text-xs text-gray-400 hover:underline">
-            ← Back to Homepage
+            &larr; Back to Home
         </a>
     </div>
 </x-guest-layout>
