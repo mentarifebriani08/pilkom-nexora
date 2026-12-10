@@ -1499,7 +1499,7 @@
                     <h2>Explore Your <span class="gradient-text">Next Move.</span></h2>
                     <p>Temukan gambaran peluang yang dapat diakses melalui ekosistem NEXORA.</p>
                 </div>
-                <a href="{{ route('login') }}" class="btn btn-outline">Lihat Semua Peluang ↗</a>
+                <a href="{{ route('job-board.index') }}" class="btn btn-outline">Lihat Semua Peluang ↗</a>
             </div>
             <div class="opportunity-grid">
                 <article class="opportunity-card reveal"><span class="opportunity-type">INTERNSHIP</span><h3>Software Developer Intern</h3><p>Kesempatan mengembangkan aplikasi dan berkolaborasi dalam tim pengembangan perangkat lunak.</p><div class="opportunity-meta"><span>Teknologi Informasi</span><span>Contoh tampilan</span></div></article>

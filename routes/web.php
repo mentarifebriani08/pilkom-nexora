@@ -36,13 +36,37 @@ Route::get('/', function () {
 
 /*
 |--------------------------------------------------------------------------
+| JOB BOARD PUBLIK (GUEST & PENGGUNA LOGIN)
+|--------------------------------------------------------------------------
+*/
+
+// Daftar lowongan dapat dilihat tanpa login.
+Route::get('/job-board', [
+    JobBoardController::class,
+    'index'
+])->name('job-board.index');
+
+// Detail lowongan dapat dilihat tanpa login.
+Route::get('/job-board/{id}', [
+    JobBoardController::class,
+    'show'
+])->name('job-board.show');
+
+
+/*
+|--------------------------------------------------------------------------
 | ROUTE PENGGUNA LOGIN
 |--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth'])->group(function () {
 
-    // DASHBOARD BERDASARKAN ROLE
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/dashboard', function () {
 
         $user = auth()->user();
@@ -60,7 +84,12 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
 
-    // PROFILE
+    /*
+    |--------------------------------------------------------------------------
+    | PROFILE
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/profile', [
         ProfileController::class,
         'edit'
@@ -230,26 +259,18 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | JOB BOARD
+    | JOB BOARD - AKSI KHUSUS PENGGUNA LOGIN
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/job-board', [
-        JobBoardController::class,
-        'index'
-    ])->name('job-board.index');
-
-    Route::get('/job-board/{id}', [
-        JobBoardController::class,
-        'show'
-    ])->name('job-board.show');
-
+    // Mengirim lamaran.
     Route::post('/job-board/{id}/apply', [
         JobBoardController::class,
         'apply'
     ])->name('job-board.apply');
 
-    Route::post('/job-board/upload-cv', [
+    // Mengunggah atau memperbarui CV pada lamaran.
+    Route::post('/job-board/{id}/upload-cv', [
         JobBoardController::class,
         'uploadCv'
     ])->name('job-board.upload-cv');
@@ -314,25 +335,25 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    // Menampilkan feedback
+    // Menampilkan feedback.
     Route::get('/feedbacks', [
         FeedbackController::class,
         'index'
     ])->name('feedbacks.index');
 
-    // Formulir pengiriman feedback
+    // Formulir pengiriman feedback.
     Route::get('/feedbacks/create', [
         FeedbackController::class,
         'create'
     ])->name('feedbacks.create');
 
-    // Menyimpan feedback
+    // Menyimpan feedback.
     Route::post('/feedbacks', [
         FeedbackController::class,
         'store'
     ])->name('feedbacks.store');
 
-    // Memperbarui status dan catatan Admin Prodi
+    // Memperbarui status dan catatan Admin Prodi.
     Route::patch('/feedbacks/{feedback}', [
         FeedbackController::class,
         'update'

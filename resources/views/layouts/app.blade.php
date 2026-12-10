@@ -12,8 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -35,12 +37,22 @@
         }"
     >
 
-        @include('layouts.navigation')
+        {{-- NAVIGASI BERDASARKAN STATUS LOGIN --}}
+        @auth
+            @include('layouts.navigation')
+        @else
+            @include('layouts.public-navigation')
+        @endauth
 
+
+        {{-- HEADER --}}
         @if (isset($header))
             <header
-                class="bg-white border-b border-green-100 transition-all duration-300"
-                :class="sidebarClosed ? 'lg:ml-[84px]' : 'lg:ml-[265px]'"
+                class="bg-white border-b border-green-100 transition-all duration-300
+                @auth lg:ml-[265px] @endauth"
+                @auth
+                    :class="sidebarClosed ? 'lg:ml-[84px]' : 'lg:ml-[265px]'"
+                @endauth
             >
                 <div class="max-w-7xl mx-auto py-5 px-5 sm:px-6 lg:px-8">
                     {{ $header }}
@@ -48,9 +60,14 @@
             </header>
         @endif
 
+
+        {{-- KONTEN UTAMA --}}
         <main
-            class="min-h-screen pt-5 lg:pt-8 transition-all duration-300 ease-in-out"
-            :class="sidebarClosed ? 'lg:ml-[84px]' : 'lg:ml-[265px]'"
+            class="min-h-screen pt-5 lg:pt-8 transition-all duration-300 ease-in-out
+            @auth lg:ml-[265px] @endauth"
+            @auth
+                :class="sidebarClosed ? 'lg:ml-[84px]' : 'lg:ml-[265px]'"
+            @endauth
         >
             {{ $slot ?? '' }}
 

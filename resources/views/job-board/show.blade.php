@@ -205,158 +205,214 @@
                 {{-- BAGIAN LAMARAN --}}
                 <section class="rounded-2xl border border-[#dce9df] bg-[#f8faf6] p-6 md:p-8">
 
-                    @if($hasApplied)
+                    @guest
 
-                        {{-- SUDAH MELAMAR --}}
-                        <div class="mb-6">
-                            <div class="flex items-center gap-3 mb-3">
+                        {{-- KHUSUS GUEST --}}
+                        <div class="text-center max-w-xl mx-auto">
 
-                                <div class="w-11 h-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M5 13l4 4L19 7"/>
-                                    </svg>
-                                </div>
-
-                                <div>
-                                    <h3 class="text-xl font-extrabold text-[#173f35]">
-                                        Kamu Sudah Melamar
-                                    </h3>
-
-                                    <p class="text-sm text-gray-500">
-                                        Status:
-                                        {{ [
-                                            'submitted' => 'Terkirim',
-                                            'reviewed' => 'Sedang Ditinjau',
-                                            'shortlisted' => 'Masuk Seleksi',
-                                            'interview' => 'Tahap Wawancara',
-                                            'accepted' => 'Diterima',
-                                            'rejected' => 'Belum Berhasil'
-                                        ][$application->status] ?? ucfirst($application->status) }}
-                                    </p>
-                                </div>
-
+                            <div class="w-16 h-16 rounded-2xl bg-green-100 text-[#176044] flex items-center justify-center mx-auto mb-5">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm2 5a4 4 0 0 1 2 3.5V19"/>
+                                </svg>
                             </div>
 
-                            <p class="text-sm text-gray-500">
-                                Lamaranmu sudah tercatat. Kamu masih bisa melengkapi atau mengganti CV.
+                            <h2 class="text-2xl font-extrabold text-[#173f35]">
+                                Tertarik dengan Posisi Ini?
+                            </h2>
+
+                            <p class="text-sm text-gray-500 leading-7 mt-3 mb-7">
+                                Masuk atau buat akun NEXORA sebagai talenta untuk mengirim lamaran dan mengembangkan peluang kariermu.
                             </p>
-                        </div>
 
-                        {{-- STATUS CV --}}
-                        @if($application->cv_file)
-                            <div class="rounded-xl bg-green-50 border border-green-200 p-4 mb-6">
-                                <p class="text-sm font-bold text-green-800 mb-2">
-                                    CV sudah terlampir
-                                </p>
+                            <div class="flex flex-col sm:flex-row justify-center gap-3">
 
-                                <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($application->cv_file) }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="text-sm font-semibold text-[#176044] underline">
-                                    Lihat CV yang diunggah
+                                <a href="{{ route('login') }}"
+                                   class="px-8 py-3.5 rounded-xl bg-[#176044] hover:bg-[#123d32] text-white font-bold transition shadow-sm">
+                                    Masuk untuk Melamar
                                 </a>
+
+                                <a href="{{ route('register') }}"
+                                   class="px-8 py-3.5 rounded-xl border border-[#176044] text-[#176044] hover:bg-green-50 font-bold transition">
+                                    Daftar Akun
+                                </a>
+
                             </div>
-                        @else
-                            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mb-6">
-                                <p class="text-sm font-bold text-amber-800">
-                                    CV belum diunggah
-                                </p>
-
-                                <p class="text-sm text-amber-700 mt-1">
-                                    Lengkapi lamaranmu dengan mengunggah CV dalam format PDF.
-                                </p>
-                            </div>
-                        @endif
-
-                        {{-- FORM UPLOAD CV SUSULAN --}}
-                        <form action="{{ route('job-board.upload-cv', $vacancy->id) }}"
-                              method="POST"
-                              enctype="multipart/form-data">
-                            @csrf
-
-                            <div class="mb-5">
-                                <label for="cv_file"
-                                       class="block text-sm font-bold text-gray-700 mb-2">
-                                    {{ $application->cv_file ? 'Ganti CV' : 'Upload CV' }} (PDF)
-                                </label>
-
-                                <input
-                                    type="file"
-                                    name="cv_file"
-                                    id="cv_file"
-                                    accept=".pdf,application/pdf"
-                                    required
-                                    class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm"
-                                >
-
-                                @error('cv_file')
-                                    <p class="text-red-600 text-sm mt-2">
-                                        {{ $message }}
-                                    </p>
-                                @enderror
-
-                                <p class="text-xs text-gray-400 mt-2">
-                                    Format PDF, maksimal 2 MB.
-                                </p>
-                            </div>
-
-                            <button type="submit"
-                                    class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#176044] hover:bg-[#123d32] text-white font-bold transition shadow-sm">
-                                {{ $application->cv_file ? 'Perbarui CV' : 'Upload CV Sekarang' }}
-                            </button>
-                        </form>
+                        </div>
 
                     @else
 
-                        {{-- BELUM MELAMAR --}}
-                        <h2 class="text-xl font-extrabold text-[#173f35]">
-                            Tertarik dengan Posisi Ini?
-                        </h2>
+                        @if(auth()->user()->role === 'talenta')
 
-                        <p class="text-sm text-gray-500 mt-2 mb-6">
-                            Kirim lamaranmu dan tunjukkan kompetensi terbaikmu kepada perusahaan.
-                        </p>
+                            @if($hasApplied)
 
-                        <form action="{{ route('job-board.apply', $vacancy->id) }}"
-                              method="POST"
-                              enctype="multipart/form-data">
-                            @csrf
+                                {{-- SUDAH MELAMAR --}}
+                                <div class="mb-6">
+                                    <div class="flex items-center gap-3 mb-3">
 
-                            <div class="mb-5">
-                                <label for="cv_file"
-                                       class="block text-sm font-bold text-gray-700 mb-2">
-                                    Upload CV (PDF)
-                                    <span class="text-gray-400 font-normal">- Opsional</span>
-                                </label>
+                                        <div class="w-11 h-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                        </div>
 
-                                <input
-                                    type="file"
-                                    name="cv_file"
-                                    id="cv_file"
-                                    accept=".pdf,application/pdf"
-                                    class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm"
-                                >
+                                        <div>
+                                            <h3 class="text-xl font-extrabold text-[#173f35]">
+                                                Kamu Sudah Melamar
+                                            </h3>
 
-                                @error('cv_file')
-                                    <p class="text-red-600 text-sm mt-2">
-                                        {{ $message }}
+                                            <p class="text-sm text-gray-500">
+                                                Status:
+                                                {{ [
+                                                    'submitted' => 'Terkirim',
+                                                    'reviewed' => 'Sedang Ditinjau',
+                                                    'shortlisted' => 'Masuk Seleksi',
+                                                    'interview' => 'Tahap Wawancara',
+                                                    'accepted' => 'Diterima',
+                                                    'rejected' => 'Belum Berhasil'
+                                                ][$application->status] ?? ucfirst($application->status) }}
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <p class="text-sm text-gray-500">
+                                        Lamaranmu sudah tercatat. Kamu masih bisa melengkapi atau mengganti CV.
                                     </p>
-                                @enderror
+                                </div>
 
-                                <p class="text-xs text-gray-400 mt-2">
-                                    Format PDF, maksimal 2 MB.
+                                {{-- STATUS CV --}}
+                                @if($application->cv_file)
+                                    <div class="rounded-xl bg-green-50 border border-green-200 p-4 mb-6">
+                                        <p class="text-sm font-bold text-green-800 mb-2">
+                                            CV sudah terlampir
+                                        </p>
+
+                                        <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($application->cv_file) }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="text-sm font-semibold text-[#176044] underline">
+                                            Lihat CV yang diunggah
+                                        </a>
+                                    </div>
+                                @else
+                                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mb-6">
+                                        <p class="text-sm font-bold text-amber-800">
+                                            CV belum diunggah
+                                        </p>
+
+                                        <p class="text-sm text-amber-700 mt-1">
+                                            Lengkapi lamaranmu dengan mengunggah CV dalam format PDF.
+                                        </p>
+                                    </div>
+                                @endif
+
+                                {{-- FORM UPLOAD CV SUSULAN --}}
+                                <form action="{{ route('job-board.upload-cv', $vacancy->id) }}"
+                                      method="POST"
+                                      enctype="multipart/form-data">
+                                    @csrf
+
+                                    <div class="mb-5">
+                                        <label for="cv_file"
+                                               class="block text-sm font-bold text-gray-700 mb-2">
+                                            {{ $application->cv_file ? 'Ganti CV' : 'Upload CV' }} (PDF)
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            name="cv_file"
+                                            id="cv_file"
+                                            accept=".pdf,application/pdf"
+                                            required
+                                            class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm"
+                                        >
+
+                                        @error('cv_file')
+                                            <p class="text-red-600 text-sm mt-2">
+                                                {{ $message }}
+                                            </p>
+                                        @enderror
+
+                                        <p class="text-xs text-gray-400 mt-2">
+                                            Format PDF, maksimal 2 MB.
+                                        </p>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#176044] hover:bg-[#123d32] text-white font-bold transition shadow-sm">
+                                        {{ $application->cv_file ? 'Perbarui CV' : 'Upload CV Sekarang' }}
+                                    </button>
+                                </form>
+
+                            @else
+
+                                {{-- BELUM MELAMAR --}}
+                                <h2 class="text-xl font-extrabold text-[#173f35]">
+                                    Tertarik dengan Posisi Ini?
+                                </h2>
+
+                                <p class="text-sm text-gray-500 mt-2 mb-6">
+                                    Kirim lamaranmu dan tunjukkan kompetensi terbaikmu kepada perusahaan.
+                                </p>
+
+                                <form action="{{ route('job-board.apply', $vacancy->id) }}"
+                                      method="POST"
+                                      enctype="multipart/form-data">
+                                    @csrf
+
+                                    <div class="mb-5">
+                                        <label for="cv_file"
+                                               class="block text-sm font-bold text-gray-700 mb-2">
+                                            Upload CV (PDF)
+                                            <span class="text-gray-400 font-normal">- Opsional</span>
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            name="cv_file"
+                                            id="cv_file"
+                                            accept=".pdf,application/pdf"
+                                            class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm"
+                                        >
+
+                                        @error('cv_file')
+                                            <p class="text-red-600 text-sm mt-2">
+                                                {{ $message }}
+                                            </p>
+                                        @enderror
+
+                                        <p class="text-xs text-gray-400 mt-2">
+                                            Format PDF, maksimal 2 MB.
+                                        </p>
+                                    </div>
+
+                                    <button type="submit"
+                                            onclick="return confirm('Apakah kamu yakin ingin mengirim lamaran ini?')"
+                                            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#176044] hover:bg-[#123d32] text-white font-bold transition shadow-sm">
+                                        Lamar Sekarang
+                                    </button>
+                                </form>
+
+                            @endif
+
+                        @else
+
+                            {{-- KHUSUS PERUSAHAAN DAN ADMIN PRODI --}}
+                            <div class="text-center py-4">
+                                <h3 class="text-lg font-extrabold text-[#173f35]">
+                                    Informasi Lowongan
+                                </h3>
+
+                                <p class="text-sm text-gray-500 mt-2">
+                                    Fitur pengajuan lamaran hanya tersedia untuk akun Talenta.
                                 </p>
                             </div>
 
-                            <button type="submit"
-                                    onclick="return confirm('Apakah kamu yakin ingin mengirim lamaran ini?')"
-                                    class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#176044] hover:bg-[#123d32] text-white font-bold transition shadow-sm">
-                                Lamar Sekarang
-                            </button>
-                        </form>
+                        @endif
 
-                    @endif
+                    @endguest
 
                 </section>
 
