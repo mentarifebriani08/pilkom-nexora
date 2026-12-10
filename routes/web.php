@@ -21,6 +21,7 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\TalentMatchingController;
 use App\Http\Controllers\TalentRecommendationController;
 use App\Http\Controllers\SkillGapAnalysisController;
+use App\Http\Controllers\FeedbackController;
 
 /*
 |--------------------------------------------------------------------------
@@ -305,6 +306,37 @@ Route::middleware(['auth'])->group(function () {
         SkillGapAnalysisController::class,
         'index'
     ])->name('skill-gap-analysis.index');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FEEDBACK & RESOURCE GAP MONITOR
+    |--------------------------------------------------------------------------
+    */
+
+    // Menampilkan feedback
+    Route::get('/feedbacks', [
+        FeedbackController::class,
+        'index'
+    ])->name('feedbacks.index');
+
+    // Formulir pengiriman feedback
+    Route::get('/feedbacks/create', [
+        FeedbackController::class,
+        'create'
+    ])->name('feedbacks.create');
+
+    // Menyimpan feedback
+    Route::post('/feedbacks', [
+        FeedbackController::class,
+        'store'
+    ])->name('feedbacks.store');
+
+    // Memperbarui status dan catatan Admin Prodi
+    Route::patch('/feedbacks/{feedback}', [
+        FeedbackController::class,
+        'update'
+    ])->name('feedbacks.update');
 
 });
 

@@ -41,6 +41,11 @@
                         'route' => 'admin.applications.index',
                         'icon' => 'clipboard',
                     ],
+                    [
+                        'label' => 'Feedback & Resource Gap Monitor',
+                        'route' => 'feedbacks.index',
+                        'icon' => 'message',
+                    ],
                 ],
             ],
         ];
@@ -79,6 +84,11 @@
                         'route' => 'talent-matching.index',
                         'icon' => 'target',
                     ],
+                    [
+                        'label' => 'Kirim Feedback',
+                        'route' => 'feedbacks.index',
+                        'icon' => 'message',
+                    ],
                 ],
             ],
         ];
@@ -116,6 +126,11 @@
                         'label' => 'Sertifikasi',
                         'route' => 'certifications.index',
                         'icon' => 'award',
+                    ],
+                    [
+                        'label' => 'Kirim Feedback',
+                        'route' => 'feedbacks.index',
+                        'icon' => 'message',
                     ],
                 ],
             ],
@@ -163,6 +178,7 @@
         <a href="{{ route('dashboard') }}"
            class="flex min-w-0 items-center gap-3"
            title="NEXORA">
+
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c8e6a0] text-lg font-black text-[#123d32]">
                 N
             </div>
@@ -170,7 +186,9 @@
             <div x-show="!sidebarClosed"
                  x-transition.opacity
                  class="min-w-0">
-                <p class="text-lg font-extrabold tracking-[0.12em]">NEXORA</p>
+                <p class="text-lg font-extrabold tracking-[0.12em]">
+                    NEXORA
+                </p>
                 <p class="text-[9px] font-medium tracking-[0.2em] text-[#b8d5bd]">
                     DIGITAL TALENT ECOSYSTEM
                 </p>
@@ -244,7 +262,9 @@
                                         : 'text-[#d5e5d9] hover:bg-white/10 hover:text-white'"
                                 >
                                     <span class="flex h-5 w-5 shrink-0 items-center justify-center">
+
                                         @switch($menu['icon'])
+
                                             @case('dashboard')
                                                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
@@ -277,6 +297,13 @@
                                                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                                           d="M9 5H7a2 2 0 00-2 2v13h14V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 0a2 2 0 012-2h2a2 2 0 012 2m-5 7h6m-6 4h6"/>
+                                                </svg>
+                                                @break
+
+                                            @case('message')
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M8 10h8M8 14h5m8-2a9 9 0 01-9 9 9.5 9.5 0 01-4-.9L3 21l1.9-4A9 9 0 1121 12z"/>
                                                 </svg>
                                                 @break
 
@@ -337,6 +364,14 @@
                                                           d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zm7 12l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1 1-2.5z"/>
                                                 </svg>
                                                 @break
+
+                                            @case('chart')
+                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M4 19V5m0 14h17M8 16v-4m5 4V8m5 8v-7"/>
+                                                </svg>
+                                                @break
+
                                         @endswitch
                                     </span>
 

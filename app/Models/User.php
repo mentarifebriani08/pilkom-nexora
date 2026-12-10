@@ -64,4 +64,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Application::class);
     }
+    public function feedbacks(): HasMany
+{
+    return $this->hasMany(Feedback::class);
+}
 }
