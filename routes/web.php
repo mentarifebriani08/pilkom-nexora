@@ -2,98 +2,215 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminCompanyVerificationController;
+use App\Http\Controllers\AdminTalentController;
+use App\Http\Controllers\AdminVacancyController;
+use App\Http\Controllers\AdminApplicationController;
 use App\Http\Controllers\TalentProfileController;
 use App\Http\Controllers\CompetencyController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\JobVacancyController;
+use App\Http\Controllers\CompanyApplicationController;
 use App\Http\Controllers\JobBoardController;
 use App\Http\Controllers\ApplicationController;
-use App\Http\Controllers\CompanyApplicationController;
 use App\Http\Controllers\TalentMatchingController;
 use App\Http\Controllers\TalentRecommendationController;
 use App\Http\Controllers\SkillGapAnalysisController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
+| HALAMAN UTAMA
 |--------------------------------------------------------------------------
 */
 
-// HALAMAN UTAMA
 Route::get('/', function () {
     return view('welcome');
 });
 
-// DASHBOARD BERDASARKAN ROLE
-Route::get('/dashboard', function () {
-    $user = auth()->user();
-
-    if ($user->role === 'admin_prodi') {
-        return view('dashboard.admin');
-    }
-
-    if ($user->role === 'perusahaan') {
-        return view('dashboard.perusahaan');
-    }
-
-    return view('dashboard.talenta');
-
-})->middleware(['auth'])->name('dashboard');
-
 
 /*
 |--------------------------------------------------------------------------
-| AUTHENTICATED ROUTES
+| ROUTE PENGGUNA LOGIN
 |--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth'])->group(function () {
 
-    // PROFIL AKUN
-    Route::get('/profile', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
+    // DASHBOARD BERDASARKAN ROLE
+    Route::get('/dashboard', function () {
 
-    Route::patch('/profile', [ProfileController::class, 'update'])
-        ->name('profile.update');
+        $user = auth()->user();
 
-    Route::delete('/profile', [ProfileController::class, 'destroy'])
-        ->name('profile.destroy');
+        if ($user->role === 'admin_prodi') {
+            return app(AdminDashboardController::class)->index();
+        }
 
+        if ($user->role === 'perusahaan') {
+            return view('dashboard.perusahaan');
+        }
 
-    // PROFIL TALENTA
-    Route::resource('talent-profile', TalentProfileController::class)
-        ->only(['index', 'create', 'store', 'edit', 'update']);
+        return view('dashboard.talenta');
 
-
-    // KOMPETENSI TALENTA
-    Route::resource('competencies', CompetencyController::class)
-        ->except(['show']);
+    })->name('dashboard');
 
 
-    // PORTOFOLIO
-    Route::resource('portfolios', PortfolioController::class)
-        ->except(['show']);
+    // PROFILE
+    Route::get('/profile', [
+        ProfileController::class,
+        'edit'
+    ])->name('profile.edit');
+
+    Route::patch('/profile', [
+        ProfileController::class,
+        'update'
+    ])->name('profile.update');
+
+    Route::delete('/profile', [
+        ProfileController::class,
+        'destroy'
+    ])->name('profile.destroy');
 
 
-    // SERTIFIKASI
-    Route::resource('certifications', CertificationController::class)
-        ->except(['show']);
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN PRODI
+    |--------------------------------------------------------------------------
+    */
+
+    // MANAJEMEN DATA TALENTA
+    Route::get('/admin/talenta', [
+        AdminTalentController::class,
+        'index'
+    ])->name('admin.talents.index');
+
+    // DETAIL DATA TALENTA
+    Route::get('/admin/talenta/{id}', [
+        AdminTalentController::class,
+        'show'
+    ])->name('admin.talents.show');
 
 
-    // PROFIL PERUSAHAAN
-    Route::resource('companies', CompanyController::class)
-        ->except(['show']);
+    // VERIFIKASI PERUSAHAAN
+    Route::get('/admin/perusahaan', [
+        AdminCompanyVerificationController::class,
+        'index'
+    ])->name('admin.companies.index');
+
+    Route::patch('/admin/perusahaan/{company}/verifikasi', [
+        AdminCompanyVerificationController::class,
+        'update'
+    ])->name('admin.companies.update-verification');
 
 
-    // KELOLA LOWONGAN
-    Route::resource('vacancies', JobVacancyController::class)
-        ->except(['show']);
+    // MANAJEMEN LOWONGAN KERJA
+    Route::get('/admin/lowongan', [
+        AdminVacancyController::class,
+        'index'
+    ])->name('admin.vacancies.index');
+
+    // DETAIL LOWONGAN KERJA
+    Route::get('/admin/lowongan/{vacancy}', [
+        AdminVacancyController::class,
+        'show'
+    ])->name('admin.vacancies.show');
 
 
-    // MANAJEMEN PELAMAR PERUSAHAAN
+    // REKAPITULASI LAMARAN
+    Route::get('/admin/rekapitulasi-lamaran', [
+        AdminApplicationController::class,
+        'index'
+    ])->name('admin.applications.index');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROFIL TALENTA
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'talent-profile',
+        TalentProfileController::class
+    )->only([
+        'index',
+        'create',
+        'store',
+        'edit',
+        'update'
+    ]);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | KOMPETENSI
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'competencies',
+        CompetencyController::class
+    )->except(['show']);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PORTOFOLIO
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'portfolios',
+        PortfolioController::class
+    )->except(['show']);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | SERTIFIKASI
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'certifications',
+        CertificationController::class
+    )->except(['show']);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PERUSAHAAN
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'companies',
+        CompanyController::class
+    )->except(['show']);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | MANAJEMEN LOWONGAN PERUSAHAAN
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'vacancies',
+        JobVacancyController::class
+    )->except(['show']);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LAMARAN PERUSAHAAN
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/company-applications', [
         CompanyApplicationController::class,
         'index'
@@ -104,13 +221,18 @@ Route::middleware(['auth'])->group(function () {
         'show'
     ])->name('company-applications.show');
 
-    Route::put('/company-applications/{id}', [
+    Route::patch('/company-applications/{id}', [
         CompanyApplicationController::class,
         'update'
     ])->name('company-applications.update');
 
 
-    // JOB BOARD / CARI LOWONGAN
+    /*
+    |--------------------------------------------------------------------------
+    | JOB BOARD
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/job-board', [
         JobBoardController::class,
         'index'
@@ -126,20 +248,30 @@ Route::middleware(['auth'])->group(function () {
         'apply'
     ])->name('job-board.apply');
 
-    Route::post('/job-board/{id}/upload-cv', [
+    Route::post('/job-board/upload-cv', [
         JobBoardController::class,
         'uploadCv'
     ])->name('job-board.upload-cv');
 
 
-    // RIWAYAT LAMARAN TALENTA
+    /*
+    |--------------------------------------------------------------------------
+    | LAMARAN TALENTA
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/applications', [
         ApplicationController::class,
         'index'
     ])->name('applications.index');
 
 
-    // SMART TALENT MATCHING - PERUSAHAAN
+    /*
+    |--------------------------------------------------------------------------
+    | TALENT MATCHING
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/talent-matching', [
         TalentMatchingController::class,
         'index'
@@ -151,14 +283,24 @@ Route::middleware(['auth'])->group(function () {
     ])->name('talent-matching.show');
 
 
-    // REKOMENDASI KARIER - TALENTA
-    Route::get('/rekomendasi-karier', [
+    /*
+    |--------------------------------------------------------------------------
+    | REKOMENDASI TALENTA
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/talent-recommendations', [
         TalentRecommendationController::class,
         'index'
     ])->name('talent-recommendations.index');
 
 
-    // SKILL GAP ANALYSIS - TALENTA
+    /*
+    |--------------------------------------------------------------------------
+    | SKILL GAP ANALYSIS
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/skill-gap-analysis', [
         SkillGapAnalysisController::class,
         'index'
@@ -167,5 +309,10 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
-// AUTH ROUTES
-require __DIR__ . '/auth.php';
+/*
+|--------------------------------------------------------------------------
+| AUTHENTICATION
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__.'/auth.php';

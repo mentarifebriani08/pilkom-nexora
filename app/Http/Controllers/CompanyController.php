@@ -107,8 +107,8 @@ class CompanyController extends Controller
 
         $company->delete();
 
-        return redirect()
-            ->route('dashboard')
-            ->with('success', 'Profil perusahaan berhasil dihapus.');
+                       return redirect()
+            ->route('company-applications.show', $application->id)
+            ->with('success', 'Status lamaran berhasil diperbarui.');
     }
 }

@@ -55,6 +55,11 @@ class User extends Authenticatable
         return $this->hasOne(TalentProfile::class);
     }
 
+    public function company(): HasOne
+    {
+        return $this->hasOne(Company::class);
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
