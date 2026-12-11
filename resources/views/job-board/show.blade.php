@@ -52,12 +52,14 @@
 
                 <div class="flex flex-wrap gap-2 mb-5">
                     <span class="px-3 py-1 rounded-full bg-lime-300 text-[#123d32] text-xs font-bold">
-                        {{ [
-                            'full_time' => 'Full Time',
-                            'part_time' => 'Part Time',
-                            'internship' => 'Internship',
-                            'freelance' => 'Freelance'
-                        ][$vacancy->jenis_pekerjaan] ?? ucfirst($vacancy->jenis_pekerjaan) }}
+                        {{
+                            [
+                                'full_time' => 'Full Time',
+                                'part_time' => 'Part Time',
+                                'internship' => 'Internship',
+                                'freelance' => 'Freelance'
+                            ][$vacancy->jenis_pekerjaan] ?? ucfirst($vacancy->jenis_pekerjaan)
+                        }}
                     </span>
 
                     <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold">
@@ -264,14 +266,16 @@
 
                                             <p class="text-sm text-gray-500">
                                                 Status:
-                                                {{ [
-                                                    'submitted' => 'Terkirim',
-                                                    'reviewed' => 'Sedang Ditinjau',
-                                                    'shortlisted' => 'Masuk Seleksi',
-                                                    'interview' => 'Tahap Wawancara',
-                                                    'accepted' => 'Diterima',
-                                                    'rejected' => 'Belum Berhasil'
-                                                ][$application->status] ?? ucfirst($application->status) }}
+                                                {{
+                                                    [
+                                                        'submitted' => 'Terkirim',
+                                                        'reviewed' => 'Sedang Ditinjau',
+                                                        'shortlisted' => 'Masuk Seleksi',
+                                                        'interview' => 'Tahap Wawancara',
+                                                        'accepted' => 'Diterima',
+                                                        'rejected' => 'Belum Berhasil'
+                                                    ][$application->status] ?? ucfirst($application->status)
+                                                }}
                                             </p>
                                         </div>
 
@@ -289,9 +293,8 @@
                                             CV sudah terlampir
                                         </p>
 
-                                        <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($application->cv_file) }}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
+                                        {{-- AKSES CV PRIVAT --}}
+                                        <a href="{{ route('applications.cv', $application->id) }}"
                                            class="text-sm font-semibold text-[#176044] underline">
                                             Lihat CV yang diunggah
                                         </a>

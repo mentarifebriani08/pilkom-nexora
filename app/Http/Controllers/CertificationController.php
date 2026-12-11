@@ -10,6 +10,9 @@ use Illuminate\View\View;
 
 class CertificationController extends Controller
 {
+    /**
+     * Mengambil profil talenta pengguna yang sedang login.
+     */
     private function getTalentProfile()
     {
         $profile = Auth::user()->talentProfile;
@@ -22,6 +25,24 @@ class CertificationController extends Controller
         return $profile;
     }
 
+    /**
+     * Memastikan sertifikat merupakan milik pengguna.
+     */
+    private function authorizeCertification(
+        Certification $certification
+    ): void {
+        $profile = Auth::user()->talentProfile;
+
+        abort_unless(
+            $profile && $certification->talent_profile_id == $profile->id,
+            403,
+            'Kamu tidak memiliki akses ke sertifikat ini.'
+        );
+    }
+
+    /**
+     * Menampilkan daftar sertifikat.
+     */
     public function index(): View|RedirectResponse
     {
         $profile = $this->getTalentProfile();
@@ -37,6 +58,9 @@ class CertificationController extends Controller
         return view('certifications.index', compact('certifications'));
     }
 
+    /**
+     * Menampilkan formulir tambah sertifikat.
+     */
     public function create(): View|RedirectResponse
     {
         $profile = $this->getTalentProfile();
@@ -48,6 +72,9 @@ class CertificationController extends Controller
         return view('certifications.create');
     }
 
+    /**
+     * Menyimpan sertifikat baru.
+     */
     public function store(Request $request): RedirectResponse
     {
         $profile = $this->getTalentProfile();
@@ -69,7 +96,7 @@ class CertificationController extends Controller
         if ($request->hasFile('file_sertifikat')) {
             $validated['file_sertifikat'] = $request
                 ->file('file_sertifikat')
-                ->store('certifications', 'public');
+                ->store('certifications', 'local');
         }
 
         $profile->certifications()->create($validated);
@@ -78,6 +105,45 @@ class CertificationController extends Controller
             ->with('success', 'Sertifikat berhasil ditambahkan.');
     }
 
+    /**
+     * Mengunduh file sertifikat secara privat.
+     */
+    public function downloadFile(Certification $certification)
+    {
+        $this->authorizeCertification($certification);
+
+        $path = $certification->file_sertifikat;
+
+        abort_unless(
+            $path,
+            404,
+            'File sertifikat tidak ditemukan.'
+        );
+
+        // Periksa penyimpanan privat terlebih dahulu.
+        if (Storage::disk('local')->exists($path)) {
+            return Storage::disk('local')->download(
+                $path,
+                'sertifikat-' . $certification->id . '.' .
+                pathinfo($path, PATHINFO_EXTENSION)
+            );
+        }
+
+        // Fallback untuk file lama di public disk.
+        if (Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->download(
+                $path,
+                'sertifikat-' . $certification->id . '.' .
+                pathinfo($path, PATHINFO_EXTENSION)
+            );
+        }
+
+        abort(404, 'File sertifikat tidak ditemukan.');
+    }
+
+    /**
+     * Menampilkan formulir edit sertifikat.
+     */
     public function edit(Certification $certification): View
     {
         $this->authorizeCertification($certification);
@@ -85,6 +151,9 @@ class CertificationController extends Controller
         return view('certifications.edit', compact('certification'));
     }
 
+    /**
+     * Memperbarui sertifikat.
+     */
     public function update(
         Request $request,
         Certification $certification
@@ -102,28 +171,48 @@ class CertificationController extends Controller
         ]);
 
         if ($request->hasFile('file_sertifikat')) {
-            if ($certification->file_sertifikat) {
-                Storage::disk('public')->delete(
-                    $certification->file_sertifikat
+            $oldPath = $certification->file_sertifikat;
+
+            $newPath = $request
+                ->file('file_sertifikat')
+                ->store('certifications', 'local');
+
+            if (!$newPath) {
+                return back()->with(
+                    'error',
+                    'File sertifikat gagal disimpan.'
                 );
             }
 
-            $validated['file_sertifikat'] = $request
-                ->file('file_sertifikat')
-                ->store('certifications', 'public');
-        }
+            $validated['file_sertifikat'] = $newPath;
 
-        $certification->update($validated);
+            $certification->update($validated);
+
+            // Hapus file lama setelah file baru berhasil disimpan.
+            if ($oldPath) {
+                Storage::disk('local')->delete($oldPath);
+                Storage::disk('public')->delete($oldPath);
+            }
+        } else {
+            $certification->update($validated);
+        }
 
         return redirect()->route('certifications.index')
             ->with('success', 'Sertifikat berhasil diperbarui.');
     }
 
+    /**
+     * Menghapus sertifikat.
+     */
     public function destroy(Certification $certification): RedirectResponse
     {
         $this->authorizeCertification($certification);
 
         if ($certification->file_sertifikat) {
+            Storage::disk('local')->delete(
+                $certification->file_sertifikat
+            );
+
             Storage::disk('public')->delete(
                 $certification->file_sertifikat
             );
@@ -133,17 +222,5 @@ class CertificationController extends Controller
 
         return redirect()->route('certifications.index')
             ->with('success', 'Sertifikat berhasil dihapus.');
-    }
-
-    private function authorizeCertification(
-        Certification $certification
-    ): void {
-        $profile = Auth::user()->talentProfile;
-
-        abort_unless(
-            $profile && $certification->talent_profile_id == $profile->id,
-            403,
-            'Kamu tidak memiliki akses ke sertifikat ini.'
-        );
     }
 }

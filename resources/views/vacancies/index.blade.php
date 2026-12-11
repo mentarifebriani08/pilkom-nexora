@@ -1,15 +1,15 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col gap-1">
+        <div>
             <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#7c9b88]">
-                ADMIN PRODI / MANAJEMEN
+                COMPANY WORKSPACE
             </p>
-            <h2 class="text-2xl font-bold text-[#203b2e]">
-                Manajemen Lowongan Kerja
+            <h2 class="mt-1 text-2xl font-bold text-[#203b2e]">
+                Kelola Lowongan
             </h2>
-            <p class="text-sm text-gray-500">
-                Pantau dan kelola informasi lowongan kerja dari seluruh perusahaan.
+            <p class="mt-1 text-sm text-gray-500">
+                Kelola dan pantau lowongan pekerjaan milik perusahaan Anda.
             </p>
         </div>
     </x-slot>
@@ -20,16 +20,16 @@
         <div class="relative overflow-hidden rounded-3xl bg-[#234735] p-7 text-white shadow-sm">
             <div class="relative z-10 max-w-2xl">
                 <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#c6dbc9]">
-                    NEXORA ADMIN CENTER
+                    NEXORA COMPANY CENTER
                 </p>
 
                 <h3 class="text-2xl font-bold">
-                    Monitoring Lowongan Kerja
+                    Manajemen Lowongan Kerja
                 </h3>
 
                 <p class="mt-2 text-sm leading-relaxed text-[#d8e7dc]">
-                    Kelola pemantauan lowongan kerja untuk memastikan informasi
-                    peluang karier yang tersedia dapat dipantau oleh program studi.
+                    Pantau status publikasi, perbarui informasi pekerjaan,
+                    dan temukan talenta yang sesuai dengan kebutuhan perusahaan.
                 </p>
             </div>
 
@@ -50,33 +50,37 @@
             </div>
         @endif
 
+        {{-- STATUS VERIFIKASI PERUSAHAAN --}}
+        @if ($company && $company->status_verifikasi !== 'verified')
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                <p class="font-bold text-amber-800">
+                    Verifikasi Perusahaan Belum Selesai
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-amber-700">
+                    Anda dapat melihat lowongan yang sudah ada, tetapi belum dapat
+                    menambahkan atau mengedit lowongan sampai perusahaan diverifikasi
+                    oleh Admin Prodi.
+                </p>
+                <a href="{{ route('companies.index') }}"
+                   class="mt-3 inline-flex text-sm font-bold text-amber-800 underline">
+                    Lihat Profil Perusahaan
+                </a>
+            </div>
+        @endif
+
         {{-- STATISTIK --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
             <div class="rounded-2xl border border-[#e7e9df] bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-500">Total Lowongan</p>
-                    <span class="rounded-xl bg-[#edf4ef] p-2 text-[#47775a]">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                    </span>
-                </div>
+                <p class="text-sm font-medium text-gray-500">Total Lowongan</p>
                 <h3 class="mt-4 text-3xl font-bold text-[#234735]">
                     {{ $totalVacancies }}
                 </h3>
-                <p class="mt-1 text-xs text-gray-400">Seluruh data lowongan</p>
+                <p class="mt-1 text-xs text-gray-400">Lowongan perusahaan Anda</p>
             </div>
 
             <div class="rounded-2xl border border-[#e7e9df] bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-500">Draft</p>
-                    <span class="rounded-xl bg-amber-50 p-2 text-amber-600">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </span>
-                </div>
+                <p class="text-sm font-medium text-gray-500">Draft</p>
                 <h3 class="mt-4 text-3xl font-bold text-amber-600">
                     {{ $draftVacancies }}
                 </h3>
@@ -84,14 +88,7 @@
             </div>
 
             <div class="rounded-2xl border border-[#e7e9df] bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-500">Published</p>
-                    <span class="rounded-xl bg-green-50 p-2 text-green-600">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"/>
-                        </svg>
-                    </span>
-                </div>
+                <p class="text-sm font-medium text-gray-500">Published</p>
                 <h3 class="mt-4 text-3xl font-bold text-green-700">
                     {{ $publishedVacancies }}
                 </h3>
@@ -99,14 +96,7 @@
             </div>
 
             <div class="rounded-2xl border border-[#e7e9df] bg-white p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-500">Closed</p>
-                    <span class="rounded-xl bg-gray-100 p-2 text-gray-500">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </span>
-                </div>
+                <p class="text-sm font-medium text-gray-500">Closed</p>
                 <h3 class="mt-4 text-3xl font-bold text-gray-600">
                     {{ $closedVacancies }}
                 </h3>
@@ -115,65 +105,39 @@
 
         </div>
 
-        {{-- TABEL LOWONGAN --}}
+        {{-- DAFTAR LOWONGAN --}}
         <div class="overflow-hidden rounded-3xl border border-[#e7e9df] bg-white shadow-sm">
 
-            <div class="border-b border-[#edf0e9] p-6">
-                <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                    <div>
-                        <h3 class="text-lg font-bold text-[#234735]">
-                            Daftar Seluruh Lowongan
-                        </h3>
-                        <p class="mt-1 text-sm text-gray-500">
-                            Data lowongan yang dibuat oleh perusahaan terdaftar.
-                        </p>
-                    </div>
-
-                    <form method="GET" action="{{ route('admin.vacancies.index') }}"
-                          class="flex flex-col gap-2 sm:flex-row">
-
-                        <input
-                            type="text"
-                            name="search"
-                            value="{{ request('search') }}"
-                            placeholder="Cari lowongan/perusahaan..."
-                            class="w-full rounded-xl border-[#e2e8e2] text-sm focus:border-[#47775a] focus:ring-[#47775a] sm:w-64"
-                        >
-
-                        <select
-                            name="status"
-                            class="rounded-xl border-[#e2e8e2] text-sm focus:border-[#47775a] focus:ring-[#47775a]">
-                            <option value="">Semua Status</option>
-                            <option value="draft" @selected(request('status') === 'draft')>Draft</option>
-                            <option value="published" @selected(request('status') === 'published')>Published</option>
-                            <option value="closed" @selected(request('status') === 'closed')>Closed</option>
-                        </select>
-
-                        <button type="submit"
-                                class="rounded-xl bg-[#234735] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#315c43]">
-                            Cari
-                        </button>
-
-                        @if(request()->filled('search') || request()->filled('status'))
-                            <a href="{{ route('admin.vacancies.index') }}"
-                               class="rounded-xl border border-gray-200 px-4 py-2.5 text-center text-sm font-semibold text-gray-600 hover:bg-gray-50">
-                                Reset
-                            </a>
-                        @endif
-                    </form>
+            <div class="flex flex-col justify-between gap-4 border-b border-[#edf0e9] p-6 sm:flex-row sm:items-center">
+                <div>
+                    <h3 class="text-lg font-bold text-[#234735]">
+                        Daftar Lowongan Saya
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Daftar pekerjaan yang dibuat oleh perusahaan Anda.
+                    </p>
                 </div>
+
+                @if ($company && $company->status_verifikasi === 'verified')
+                    <a href="{{ route('vacancies.create') }}"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#176044] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#123d32]">
+                        <span class="text-lg leading-none">+</span>
+                        Tambah Lowongan
+                    </a>
+                @endif
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[900px] text-left">
+                <table class="w-full min-w-[1050px] text-left">
                     <thead class="bg-[#f7f8f3]">
                         <tr class="text-xs font-bold uppercase tracking-wider text-gray-500">
                             <th class="px-6 py-4">Lowongan</th>
-                            <th class="px-6 py-4">Perusahaan</th>
                             <th class="px-6 py-4">Jenis Pekerjaan</th>
                             <th class="px-6 py-4">Lokasi</th>
                             <th class="px-6 py-4">Batas Lamaran</th>
-                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Status Lowongan</th>
+                            <th class="px-6 py-4">Verifikasi</th>
+                            <th class="px-6 py-4 text-center">Aksi</th>
                         </tr>
                     </thead>
 
@@ -191,16 +155,7 @@
                                     </p>
                                 </td>
 
-                                <td class="px-6 py-5">
-                                    <p class="font-medium text-gray-700">
-                                        {{ $vacancy->company?->nama_perusahaan ?? 'Perusahaan tidak tersedia' }}
-                                    </p>
-                                    <p class="mt-1 text-xs text-gray-400">
-                                        {{ $vacancy->company?->bidang_industri ?? 'Bidang tidak tersedia' }}
-                                    </p>
-                                </td>
-
-                                <td class="px-6 py-5">
+                                <td class="px-6 py-5 text-sm text-gray-600">
                                     @php
                                         $jobTypes = [
                                             'full_time' => 'Full Time',
@@ -210,9 +165,7 @@
                                         ];
                                     @endphp
 
-                                    <span class="text-sm text-gray-600">
-                                        {{ $jobTypes[$vacancy->jenis_pekerjaan] ?? $vacancy->jenis_pekerjaan }}
-                                    </span>
+                                    {{ $jobTypes[$vacancy->jenis_pekerjaan] ?? $vacancy->jenis_pekerjaan }}
                                 </td>
 
                                 <td class="px-6 py-5 text-sm text-gray-600">
@@ -223,6 +176,7 @@
                                     {{ $vacancy->batas_lamaran?->format('d M Y') ?? 'Tidak ditentukan' }}
                                 </td>
 
+                                {{-- STATUS LOWONGAN --}}
                                 <td class="px-6 py-5">
                                     @if ($vacancy->status === 'published')
                                         <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
@@ -239,23 +193,88 @@
                                     @endif
                                 </td>
 
+                                {{-- STATUS VERIFIKASI --}}
+                                <td class="px-6 py-5">
+                                    @if ($vacancy->status_verifikasi === 'approved')
+                                        <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                            Disetujui
+                                        </span>
+                                    @elseif ($vacancy->status_verifikasi === 'pending')
+                                        <span class="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
+                                            Menunggu
+                                        </span>
+                                    @elseif ($vacancy->status_verifikasi === 'rejected')
+                                        <span class="inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                            Ditolak
+                                        </span>
+                                    @else
+                                        <span class="text-xs text-gray-500">
+                                            -
+                                        </span>
+                                    @endif
+
+                                    @if ($vacancy->status_verifikasi === 'rejected' && $vacancy->catatan_verifikasi)
+                                        <p class="mt-2 max-w-[180px] text-xs leading-relaxed text-red-600">
+                                            Catatan: {{ $vacancy->catatan_verifikasi }}
+                                        </p>
+                                    @endif
+                                </td>
+
+                                {{-- AKSI --}}
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center justify-center gap-2">
+
+                                        @if ($company && $company->status_verifikasi === 'verified')
+                                            <a href="{{ route('vacancies.edit', $vacancy->id) }}"
+                                               class="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50">
+                                                Edit
+                                            </a>
+
+                                            <form action="{{ route('vacancies.destroy', $vacancy->id) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Yakin ingin menghapus lowongan ini?')">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit"
+                                                        class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @else
+                                            <span class="text-xs text-gray-400">
+                                                Tidak tersedia
+                                            </span>
+                                        @endif
+
+                                    </div>
+                                </td>
+
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-6 py-16 text-center">
+                                <td colspan="7" class="px-6 py-16 text-center">
                                     <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf4ef] text-[#47775a]">
                                         <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                  d="M3 8h18v12H3zM8 8V5a2 2 0 012-2h4a2 2 0 012 2v3"/>
                                         </svg>
                                     </div>
 
                                     <h4 class="mt-4 font-bold text-[#234735]">
-                                        Belum Ada Data Lowongan
+                                        Belum Ada Lowongan
                                     </h4>
 
                                     <p class="mt-1 text-sm text-gray-500">
-                                        Data lowongan akan muncul setelah perusahaan membuat lowongan kerja.
+                                        Lowongan yang dibuat perusahaan Anda akan muncul di sini.
                                     </p>
+
+                                    @if ($company && $company->status_verifikasi === 'verified')
+                                        <a href="{{ route('vacancies.create') }}"
+                                           class="mt-4 inline-flex rounded-xl bg-[#176044] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#123d32]">
+                                            Buat Lowongan Pertama
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse
@@ -272,14 +291,15 @@
 
         </div>
 
+        {{-- INFORMASI --}}
         <div class="rounded-2xl border border-[#e7e9df] bg-[#f7f8f3] p-5">
             <p class="text-sm font-semibold text-[#234735]">
-                Informasi Monitoring
+                Informasi Pengelolaan Lowongan
             </p>
             <p class="mt-1 text-sm leading-relaxed text-gray-500">
-                Halaman ini berfungsi untuk memantau seluruh lowongan kerja.
-                Perubahan status dan pengelolaan lowongan oleh perusahaan tetap
-                dilakukan melalui akun perusahaan masing-masing.
+                Lowongan baru dan lowongan yang diperbarui akan dikirim kembali
+                kepada Admin Prodi untuk proses verifikasi. Lowongan hanya dapat
+                dipublikasikan setelah mendapatkan persetujuan.
             </p>
         </div>
 

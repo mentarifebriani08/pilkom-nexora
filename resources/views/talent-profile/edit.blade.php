@@ -22,7 +22,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('talent-profile.update') }}" method="POST"
+            <form action="{{ route('talent-profile.update', $profile->id) }}" method="POST"
                 class="bg-white rounded-3xl border border-green-100 shadow-sm p-6 md:p-9">
                 @csrf
                 @method('PUT')

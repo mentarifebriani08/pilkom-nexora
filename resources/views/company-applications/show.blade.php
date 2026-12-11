@@ -55,6 +55,7 @@
 
             <div class="space-y-6 lg:col-span-2">
 
+                {{-- INFORMASI TALENTA --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">
                         Informasi Talenta
@@ -128,6 +129,7 @@
                     </div>
                 </section>
 
+                {{-- KOMPETENSI --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">Kompetensi</h2>
 
@@ -151,6 +153,7 @@
                     @endif
                 </section>
 
+                {{-- PORTOFOLIO --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">Portofolio</h2>
 
@@ -191,6 +194,7 @@
                     @endforelse
                 </section>
 
+                {{-- SERTIFIKASI --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">Sertifikasi</h2>
 
@@ -226,6 +230,7 @@
 
             <div class="space-y-6">
 
+                {{-- DOKUMEN LAMARAN --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">
                         Dokumen Lamaran
@@ -237,8 +242,7 @@
                                 CV Pelamar tersedia
                             </p>
 
-                            <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($application->cv_file) }}"
-                               target="_blank" rel="noopener noreferrer"
+                            <a href="{{ route('applications.cv', $application->id) }}"
                                class="mt-3 inline-flex w-full justify-center rounded-xl bg-[#176044] px-4 py-3 text-sm font-semibold text-white hover:bg-[#123d32]">
                                 Buka CV Pelamar
                             </a>
@@ -250,6 +254,7 @@
                     @endif
                 </section>
 
+                {{-- KELOLA STATUS SELEKSI --}}
                 <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                     <h2 class="text-lg font-bold text-[#183d32]">
                         Kelola Status Seleksi
@@ -258,7 +263,7 @@
                     <form action="{{ route('company-applications.update', $application->id) }}"
                           method="POST" class="mt-5 space-y-4">
                         @csrf
-                        @method('PUT')
+                        @method('PATCH')
 
                         <div>
                             <label for="status" class="mb-2 block text-sm font-semibold text-gray-700">

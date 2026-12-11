@@ -31,22 +31,20 @@ use App\Http\Controllers\FeedbackController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 
 /*
 |--------------------------------------------------------------------------
-| JOB BOARD PUBLIK (GUEST & PENGGUNA LOGIN)
+| JOB BOARD PUBLIK
 |--------------------------------------------------------------------------
 */
 
-// Daftar lowongan dapat dilihat tanpa login.
 Route::get('/job-board', [
     JobBoardController::class,
     'index'
 ])->name('job-board.index');
 
-// Detail lowongan dapat dilihat tanpa login.
 Route::get('/job-board/{id}', [
     JobBoardController::class,
     'show'
@@ -67,26 +65,27 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/dashboard', function () {
+    Route::middleware(['role:admin_prodi,talenta,perusahaan'])
+        ->get('/dashboard', function () {
 
-        $user = auth()->user();
+            $user = auth()->user();
 
-        if ($user->role === 'admin_prodi') {
-            return app(AdminDashboardController::class)->index();
-        }
+            if ($user->role === 'admin_prodi') {
+                return app(AdminDashboardController::class)->index();
+            }
 
-        if ($user->role === 'perusahaan') {
-            return view('dashboard.perusahaan');
-        }
+            if ($user->role === 'perusahaan') {
+                return view('dashboard.perusahaan');
+            }
 
-        return view('dashboard.talenta');
+            return view('dashboard.talenta');
 
-    })->name('dashboard');
+        })->name('dashboard');
 
 
     /*
     |--------------------------------------------------------------------------
-    | PROFILE
+    | PROFILE AKUN - SEMUA ROLE
     |--------------------------------------------------------------------------
     */
 
@@ -112,103 +111,165 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    // MANAJEMEN DATA TALENTA
-    Route::get('/admin/talenta', [
-        AdminTalentController::class,
-        'index'
-    ])->name('admin.talents.index');
+    Route::middleware(['role:admin_prodi'])->group(function () {
 
-    // DETAIL DATA TALENTA
-    Route::get('/admin/talenta/{id}', [
-        AdminTalentController::class,
-        'show'
-    ])->name('admin.talents.show');
+        Route::get('/admin/talenta', [
+            AdminTalentController::class,
+            'index'
+        ])->name('admin.talents.index');
 
-
-    // VERIFIKASI PERUSAHAAN
-    Route::get('/admin/perusahaan', [
-        AdminCompanyVerificationController::class,
-        'index'
-    ])->name('admin.companies.index');
-
-    Route::patch('/admin/perusahaan/{company}/verifikasi', [
-        AdminCompanyVerificationController::class,
-        'update'
-    ])->name('admin.companies.update-verification');
+        Route::get('/admin/talenta/{id}', [
+            AdminTalentController::class,
+            'show'
+        ])->name('admin.talents.show');
 
 
-    // MANAJEMEN LOWONGAN KERJA
-    Route::get('/admin/lowongan', [
-        AdminVacancyController::class,
-        'index'
-    ])->name('admin.vacancies.index');
+        Route::get('/admin/perusahaan', [
+            AdminCompanyVerificationController::class,
+            'index'
+        ])->name('admin.companies.index');
 
-    // DETAIL LOWONGAN KERJA
-    Route::get('/admin/lowongan/{vacancy}', [
-        AdminVacancyController::class,
-        'show'
-    ])->name('admin.vacancies.show');
+        Route::patch('/admin/perusahaan/{company}/verifikasi', [
+            AdminCompanyVerificationController::class,
+            'update'
+        ])->name('admin.companies.update-verification');
 
 
-    // REKAPITULASI LAMARAN
-    Route::get('/admin/rekapitulasi-lamaran', [
-        AdminApplicationController::class,
-        'index'
-    ])->name('admin.applications.index');
+        Route::get('/admin/lowongan', [
+            AdminVacancyController::class,
+            'index'
+        ])->name('admin.vacancies.index');
+
+        Route::get('/admin/lowongan/{vacancy}', [
+            AdminVacancyController::class,
+            'show'
+        ])->name('admin.vacancies.show');
+
+        Route::patch('/admin/lowongan/{vacancy}/verifikasi', [
+            AdminVacancyController::class,
+            'verify'
+        ])->name('admin.vacancies.verify');
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | PROFIL TALENTA
-    |--------------------------------------------------------------------------
-    */
+        Route::get('/admin/rekapitulasi-lamaran', [
+            AdminApplicationController::class,
+            'index'
+        ])->name('admin.applications.index');
 
-    Route::resource(
-        'talent-profile',
-        TalentProfileController::class
-    )->only([
-        'index',
-        'create',
-        'store',
-        'edit',
-        'update'
-    ]);
+
+        // Admin hanya mengubah status dan catatan feedback.
+        Route::patch('/feedbacks/{feedback}', [
+            FeedbackController::class,
+            'update'
+        ])->name('feedbacks.update');
+
+    });
 
 
     /*
     |--------------------------------------------------------------------------
-    | KOMPETENSI
+    | TALENTA
     |--------------------------------------------------------------------------
     */
 
-    Route::resource(
-        'competencies',
-        CompetencyController::class
-    )->except(['show']);
+    Route::middleware(['role:talenta'])->group(function () {
+
+        /*
+        | Profil Talenta
+        */
+
+        Route::resource(
+            'talent-profile',
+            TalentProfileController::class
+        )->only([
+            'index',
+            'create',
+            'store',
+            'edit',
+            'update'
+        ]);
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | PORTOFOLIO
-    |--------------------------------------------------------------------------
-    */
+        /*
+        | Kompetensi
+        */
 
-    Route::resource(
-        'portfolios',
-        PortfolioController::class
-    )->except(['show']);
+        Route::resource(
+            'competencies',
+            CompetencyController::class
+        )->except(['show']);
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | SERTIFIKASI
-    |--------------------------------------------------------------------------
-    */
+        /*
+        | Portofolio
+        */
 
-    Route::resource(
-        'certifications',
-        CertificationController::class
-    )->except(['show']);
+        Route::resource(
+            'portfolios',
+            PortfolioController::class
+        )->except(['show']);
+
+
+        /*
+        | Sertifikasi
+        */
+
+        Route::resource(
+            'certifications',
+            CertificationController::class
+        )->except(['show']);
+
+        Route::get(
+    'certifications/{certification}/file',
+    [CertificationController::class, 'downloadFile']
+)->name('certifications.file');
+
+
+        /*
+        | Aksi Melamar Lowongan
+        */
+
+        Route::post('/job-board/{id}/apply', [
+            JobBoardController::class,
+            'apply'
+        ])->name('job-board.apply');
+
+        Route::post('/job-board/{id}/upload-cv', [
+            JobBoardController::class,
+            'uploadCv'
+        ])->name('job-board.upload-cv');
+
+
+        /*
+        | Lamaran Saya
+        */
+
+        Route::get('/applications', [
+            ApplicationController::class,
+            'index'
+        ])->name('applications.index');
+
+
+        /*
+        | Rekomendasi Karier
+        */
+
+        Route::get('/talent-recommendations', [
+            TalentRecommendationController::class,
+            'index'
+        ])->name('talent-recommendations.index');
+
+
+        /*
+        | Skill Gap Analysis
+        */
+
+        Route::get('/skill-gap-analysis', [
+            SkillGapAnalysisController::class,
+            'index'
+        ])->name('skill-gap-analysis.index');
+
+    });
 
 
     /*
@@ -217,147 +278,109 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::resource(
-        'companies',
-        CompanyController::class
-    )->except(['show']);
+    Route::middleware(['role:perusahaan'])->group(function () {
+
+        /*
+        | Profil Perusahaan
+        */
+
+        Route::resource(
+            'companies',
+            CompanyController::class
+        )->except(['show']);
+
+
+        /*
+        | Manajemen Lowongan
+        */
+
+        Route::resource(
+            'vacancies',
+            JobVacancyController::class
+        )->except(['show']);
+
+
+        /*
+        | Lamaran Masuk
+        */
+
+        Route::get('/company-applications', [
+            CompanyApplicationController::class,
+            'index'
+        ])->name('company-applications.index');
+
+        Route::get('/company-applications/{id}', [
+            CompanyApplicationController::class,
+            'show'
+        ])->name('company-applications.show');
+
+        Route::patch('/company-applications/{id}', [
+            CompanyApplicationController::class,
+            'update'
+        ])->name('company-applications.update');
+
+
+        /*
+        | Smart Talent Matching
+        */
+
+        Route::get('/talent-matching', [
+            TalentMatchingController::class,
+            'index'
+        ])->name('talent-matching.index');
+
+        Route::get('/talent-matching/{id}', [
+            TalentMatchingController::class,
+            'show'
+        ])->name('talent-matching.show');
+
+    });
 
 
     /*
     |--------------------------------------------------------------------------
-    | MANAJEMEN LOWONGAN PERUSAHAAN
+    | FEEDBACK
     |--------------------------------------------------------------------------
     */
 
-    Route::resource(
-        'vacancies',
-        JobVacancyController::class
-    )->except(['show']);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | LAMARAN PERUSAHAAN
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/company-applications', [
-        CompanyApplicationController::class,
-        'index'
-    ])->name('company-applications.index');
-
-    Route::get('/company-applications/{id}', [
-        CompanyApplicationController::class,
-        'show'
-    ])->name('company-applications.show');
-
-    Route::patch('/company-applications/{id}', [
-        CompanyApplicationController::class,
-        'update'
-    ])->name('company-applications.update');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | JOB BOARD - AKSI KHUSUS PENGGUNA LOGIN
-    |--------------------------------------------------------------------------
-    */
-
-    // Mengirim lamaran.
-    Route::post('/job-board/{id}/apply', [
-        JobBoardController::class,
-        'apply'
-    ])->name('job-board.apply');
-
-    // Mengunggah atau memperbarui CV pada lamaran.
-    Route::post('/job-board/{id}/upload-cv', [
-        JobBoardController::class,
-        'uploadCv'
-    ])->name('job-board.upload-cv');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | LAMARAN TALENTA
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/applications', [
-        ApplicationController::class,
-        'index'
-    ])->name('applications.index');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | TALENT MATCHING
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/talent-matching', [
-        TalentMatchingController::class,
-        'index'
-    ])->name('talent-matching.index');
-
-    Route::get('/talent-matching/{id}', [
-        TalentMatchingController::class,
-        'show'
-    ])->name('talent-matching.show');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | REKOMENDASI TALENTA
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/talent-recommendations', [
-        TalentRecommendationController::class,
-        'index'
-    ])->name('talent-recommendations.index');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | SKILL GAP ANALYSIS
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/skill-gap-analysis', [
-        SkillGapAnalysisController::class,
-        'index'
-    ])->name('skill-gap-analysis.index');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FEEDBACK & RESOURCE GAP MONITOR
-    |--------------------------------------------------------------------------
-    */
-
-    // Menampilkan feedback.
-    Route::get('/feedbacks', [
+    // Admin, talenta, dan perusahaan dapat melihat daftar
+    // sesuai pembatasan data di FeedbackController.
+    Route::middleware([
+        'role:admin_prodi,talenta,perusahaan'
+    ])->get('/feedbacks', [
         FeedbackController::class,
         'index'
     ])->name('feedbacks.index');
 
-    // Formulir pengiriman feedback.
-    Route::get('/feedbacks/create', [
-        FeedbackController::class,
-        'create'
-    ])->name('feedbacks.create');
 
-    // Menyimpan feedback.
-    Route::post('/feedbacks', [
-        FeedbackController::class,
-        'store'
-    ])->name('feedbacks.store');
+    // Talenta dan perusahaan dapat mengirim feedback.
+    Route::middleware([
+        'role:talenta,perusahaan'
+    ])->group(function () {
 
-    // Memperbarui status dan catatan Admin Prodi.
-    Route::patch('/feedbacks/{feedback}', [
-        FeedbackController::class,
-        'update'
-    ])->name('feedbacks.update');
+        Route::get('/feedbacks/create', [
+            FeedbackController::class,
+            'create'
+        ])->name('feedbacks.create');
+
+        Route::post('/feedbacks', [
+            FeedbackController::class,
+            'store'
+        ])->name('feedbacks.store');
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | UNDUH CV - PEMERIKSAAN KEPEMILIKAN DI CONTROLLER
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/applications/{id}/cv', [
+        ApplicationController::class,
+        'downloadCv'
+    ])->name('applications.cv');
 
 });
 

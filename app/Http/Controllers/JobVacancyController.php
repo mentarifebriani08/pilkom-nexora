@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Http\RedirectResponse;
 
 class JobVacancyController extends Controller
 {
@@ -17,7 +18,7 @@ class JobVacancyController extends Controller
     private function checkCompanyRole(): void
     {
         abort_unless(
-            Auth::user()->role === 'perusahaan',
+            Auth::check() && Auth::user()->role === 'perusahaan',
             403,
             'Akses hanya untuk akun perusahaan.'
         );
@@ -28,15 +29,24 @@ class JobVacancyController extends Controller
      */
     private function getOwnCompany(): Company
     {
-        $company = Company::where('user_id', Auth::id())->first();
+        return Company::where('user_id', Auth::id())->firstOrFail();
+    }
 
-        abort_unless(
-            $company,
-            404,
-            'Profil perusahaan belum tersedia.'
-        );
+    /**
+     * Memastikan perusahaan sudah diverifikasi.
+     */
+    private function verifiedCompanyRedirect(Company $company): ?RedirectResponse
+    {
+        if ($company->status_verifikasi !== 'verified') {
+            return redirect()
+                ->route('companies.index')
+                ->with(
+                    'error',
+                    'Perusahaan harus terverifikasi oleh Admin Prodi sebelum dapat mengelola lowongan.'
+                );
+        }
 
-        return $company;
+        return null;
     }
 
     /**
@@ -44,9 +54,11 @@ class JobVacancyController extends Controller
      */
     private function getOwnVacancy(int $id): JobVacancy
     {
+        $company = $this->getOwnCompany();
+
         return JobVacancy::where(
             'company_id',
-            $this->getOwnCompany()->id
+            $company->id
         )->findOrFail($id);
     }
 
@@ -59,13 +71,38 @@ class JobVacancyController extends Controller
 
         $company = Company::where('user_id', Auth::id())->first();
 
-        $vacancies = $company
-            ? $company->jobVacancies()->latest()->paginate(10)
-            : collect();
+        // Mengambil lowongan milik perusahaan yang sedang login.
+        $vacancyQuery = $company
+            ? $company->jobVacancies()
+            : JobVacancy::whereRaw('1 = 0');
+
+        // Menghitung statistik lowongan.
+        $totalVacancies = (clone $vacancyQuery)->count();
+
+        $draftVacancies = (clone $vacancyQuery)
+            ->where('status', 'draft')
+            ->count();
+
+        $publishedVacancies = (clone $vacancyQuery)
+            ->where('status', 'published')
+            ->count();
+
+        $closedVacancies = (clone $vacancyQuery)
+            ->where('status', 'closed')
+            ->count();
+
+        // Mengambil daftar lowongan.
+        $vacancies = $vacancyQuery
+            ->latest()
+            ->paginate(10);
 
         return view('vacancies.index', compact(
             'vacancies',
-            'company'
+            'company',
+            'totalVacancies',
+            'draftVacancies',
+            'publishedVacancies',
+            'closedVacancies'
         ));
     }
 
@@ -78,6 +115,10 @@ class JobVacancyController extends Controller
 
         $company = $this->getOwnCompany();
 
+        if ($redirect = $this->verifiedCompanyRedirect($company)) {
+            return $redirect;
+        }
+
         $competencies = Competency::orderBy(
             'nama_kompetensi'
         )->get();
@@ -89,13 +130,17 @@ class JobVacancyController extends Controller
     }
 
     /**
-     * Menyimpan lowongan baru.
+     * Menyimpan lowongan baru sebagai menunggu verifikasi.
      */
     public function store(Request $request)
     {
         $this->checkCompanyRole();
 
         $company = $this->getOwnCompany();
+
+        if ($redirect = $this->verifiedCompanyRedirect($company)) {
+            return $redirect;
+        }
 
         $validated = $request->validate([
             'judul_lowongan' => 'required|string|max:255',
@@ -113,17 +158,11 @@ class JobVacancyController extends Controller
             ],
 
             'lokasi' => 'nullable|string|max:255',
-            'tanggal_publikasi' => 'nullable|date',
 
             'batas_lamaran' => [
                 'nullable',
                 'date',
                 'after_or_equal:today',
-            ],
-
-            'status' => [
-                'required',
-                Rule::in(['draft', 'published']),
             ],
 
             'competencies' => 'nullable|array',
@@ -147,7 +186,6 @@ class JobVacancyController extends Controller
         );
 
         DB::transaction(function () use ($validated, $company) {
-
             $vacancy = $company->jobVacancies()->create([
                 'judul_lowongan' => $validated['judul_lowongan'],
                 'deskripsi' => $validated['deskripsi'],
@@ -155,13 +193,12 @@ class JobVacancyController extends Controller
                 'jenis_pekerjaan' => $validated['jenis_pekerjaan'],
                 'lokasi' => $validated['lokasi'] ?? null,
 
-                'tanggal_publikasi' =>
-                    $validated['status'] === 'published'
-                        ? ($validated['tanggal_publikasi'] ?? now()->toDateString())
-                        : ($validated['tanggal_publikasi'] ?? null),
-
+                'tanggal_publikasi' => null,
                 'batas_lamaran' => $validated['batas_lamaran'] ?? null,
-                'status' => $validated['status'],
+                'status' => 'draft',
+
+                'status_verifikasi' => 'pending',
+                'catatan_verifikasi' => null,
             ]);
 
             $this->syncCompetencies(
@@ -172,7 +209,10 @@ class JobVacancyController extends Controller
 
         return redirect()
             ->route('vacancies.index')
-            ->with('success', 'Lowongan berhasil dibuat.');
+            ->with(
+                'success',
+                'Lowongan berhasil dikirim dan sedang menunggu verifikasi Admin Prodi.'
+            );
     }
 
     /**
@@ -181,6 +221,12 @@ class JobVacancyController extends Controller
     public function edit(int $id)
     {
         $this->checkCompanyRole();
+
+        $company = $this->getOwnCompany();
+
+        if ($redirect = $this->verifiedCompanyRedirect($company)) {
+            return $redirect;
+        }
 
         $vacancy = $this->getOwnVacancy($id);
 
@@ -198,11 +244,18 @@ class JobVacancyController extends Controller
     }
 
     /**
-     * Memperbarui lowongan.
+     * Memperbarui lowongan dan mengirimkannya
+     * kembali untuk verifikasi Admin.
      */
     public function update(Request $request, int $id)
     {
         $this->checkCompanyRole();
+
+        $company = $this->getOwnCompany();
+
+        if ($redirect = $this->verifiedCompanyRedirect($company)) {
+            return $redirect;
+        }
 
         $vacancy = $this->getOwnVacancy($id);
 
@@ -222,21 +275,11 @@ class JobVacancyController extends Controller
             ],
 
             'lokasi' => 'nullable|string|max:255',
-            'tanggal_publikasi' => 'nullable|date',
 
             'batas_lamaran' => [
                 'nullable',
                 'date',
                 'after_or_equal:today',
-            ],
-
-            'status' => [
-                'required',
-                Rule::in([
-                    'draft',
-                    'published',
-                    'closed',
-                ]),
             ],
 
             'competencies' => 'nullable|array',
@@ -260,7 +303,6 @@ class JobVacancyController extends Controller
         );
 
         DB::transaction(function () use ($validated, $vacancy) {
-
             $vacancy->update([
                 'judul_lowongan' => $validated['judul_lowongan'],
                 'deskripsi' => $validated['deskripsi'],
@@ -268,17 +310,12 @@ class JobVacancyController extends Controller
                 'jenis_pekerjaan' => $validated['jenis_pekerjaan'],
                 'lokasi' => $validated['lokasi'] ?? null,
 
-                'tanggal_publikasi' =>
-                    $validated['status'] === 'published'
-                        ? (
-                            $validated['tanggal_publikasi']
-                            ?? $vacancy->tanggal_publikasi
-                            ?? now()->toDateString()
-                        )
-                        : ($validated['tanggal_publikasi'] ?? null),
-
+                'tanggal_publikasi' => null,
                 'batas_lamaran' => $validated['batas_lamaran'] ?? null,
-                'status' => $validated['status'],
+
+                'status' => 'draft',
+                'status_verifikasi' => 'pending',
+                'catatan_verifikasi' => null,
             ]);
 
             $this->syncCompetencies(
@@ -289,7 +326,10 @@ class JobVacancyController extends Controller
 
         return redirect()
             ->route('vacancies.index')
-            ->with('success', 'Lowongan berhasil diperbarui.');
+            ->with(
+                'success',
+                'Lowongan berhasil diperbarui dan diajukan kembali untuk verifikasi Admin Prodi.'
+            );
     }
 
     /**
@@ -302,7 +342,7 @@ class JobVacancyController extends Controller
         $vacancy = $this->getOwnVacancy($id);
 
         $hasApplications = DB::table('applications')
-            ->where('job_vacancy_id', $id)
+            ->where('job_vacancy_id', $vacancy->id)
             ->exists();
 
         if ($hasApplications) {
@@ -327,7 +367,7 @@ class JobVacancyController extends Controller
     private function validateCompetencySelection(array $items): void
     {
         $selectedItems = array_filter($items, function ($item) {
-            return !empty($item['id']);
+            return is_array($item) && !empty($item['id']);
         });
 
         $ids = array_column($selectedItems, 'id');
@@ -350,8 +390,7 @@ class JobVacancyController extends Controller
         $syncData = [];
 
         foreach ($items as $item) {
-
-            if (empty($item['id'])) {
+            if (!is_array($item) || empty($item['id'])) {
                 continue;
             }
 

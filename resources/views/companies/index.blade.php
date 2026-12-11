@@ -1,9 +1,9 @@
 
 <x-app-layout>
     <div class="min-h-screen bg-[#f5f8f5] px-5 py-8 lg:px-10">
-
         <div class="max-w-6xl mx-auto">
 
+            {{-- HEADER --}}
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
                 <div>
                     <p class="text-sm font-semibold text-green-700 mb-2">
@@ -23,32 +23,43 @@
                         + Buat Profil Perusahaan
                     </a>
                 @else
-                    <a href="{{ route('companies.edit') }}"
+                    <a href="{{ route('companies.edit', $company->id) }}"
                        class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#176044] text-white font-semibold hover:bg-[#123d32] transition">
                         Edit Profil
                     </a>
                 @endif
             </div>
 
-            @if (session('success'))
-                <div class="mb-5 rounded-xl bg-green-100 border border-green-200 text-green-800 px-5 py-3">
-                    {{ session('success') }}
-                </div>
-            @endif
+            {{-- NOTIFIKASI --}}
+            @foreach (['success' => 'green', 'error' => 'red', 'info' => 'blue'] as $type => $color)
+                @if (session($type))
+                    <div class="mb-5 rounded-xl bg-{{ $color }}-100 border border-{{ $color }}-200 text-{{ $color }}-800 px-5 py-3">
+                        {{ session($type) }}
+                    </div>
+                @endif
+            @endforeach
 
-            @if (session('error'))
-                <div class="mb-5 rounded-xl bg-red-100 border border-red-200 text-red-800 px-5 py-3">
-                    {{ session('error') }}
+            @if ($errors->any())
+                <div class="mb-5 rounded-xl bg-red-50 border border-red-200 text-red-700 px-5 py-3">
+                    <p class="font-semibold mb-2">Terjadi kesalahan:</p>
+                    <ul class="list-disc list-inside text-sm">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
             @endif
 
             @if (!$company)
 
+                {{-- PROFIL BELUM ADA --}}
                 <div class="bg-white rounded-3xl border border-green-100 p-10 text-center shadow-sm">
                     <div class="w-20 h-20 mx-auto rounded-2xl bg-green-50 flex items-center justify-center mb-5">
-                        <svg class="w-10 h-10 text-[#176044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-                                d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 14v.01M15 17v.01"/>
+                        <svg class="w-10 h-10 text-[#176044]" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="1.7"
+                                  d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 14v.01M15 17v.01"/>
                         </svg>
                     </div>
 
@@ -57,7 +68,7 @@
                     </h2>
 
                     <p class="text-gray-500 text-sm mt-2 max-w-md mx-auto">
-                        Lengkapi profil perusahaan agar dapat mulai memperkenalkan perusahaan dan membuka peluang karier bagi talenta.
+                        Lengkapi profil perusahaan agar dapat memperkenalkan perusahaan dan membuka peluang karier bagi talenta.
                     </p>
 
                     <a href="{{ route('companies.create') }}"
@@ -68,6 +79,7 @@
 
             @else
 
+                {{-- PROFIL PERUSAHAAN --}}
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                     <div class="lg:col-span-2 bg-white rounded-3xl border border-green-100 shadow-sm p-7">
@@ -76,7 +88,8 @@
 
                             <div class="w-20 h-20 rounded-2xl bg-green-50 flex items-center justify-center overflow-hidden shrink-0">
                                 @if ($company->logo)
-                                    <img src="{{ $company->logo }}" alt="Logo perusahaan"
+                                    <img src="{{ $company->logo }}"
+                                         alt="Logo perusahaan"
                                          class="w-full h-full object-cover">
                                 @else
                                     <span class="text-3xl font-extrabold text-[#176044]">
@@ -118,7 +131,7 @@
                             Tentang Perusahaan
                         </h3>
 
-                        <p class="text-sm text-gray-600 leading-7">
+                        <p class="text-sm text-gray-600 leading-7 whitespace-pre-line">
                             {{ $company->deskripsi ?: 'Belum ada deskripsi perusahaan.' }}
                         </p>
 
@@ -137,20 +150,25 @@
                                 <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                                     Website
                                 </p>
+
                                 @if ($company->website)
-                                    <a href="{{ $company->website }}" target="_blank"
+                                    <a href="{{ $company->website }}"
+                                       target="_blank"
                                        rel="noopener noreferrer"
                                        class="text-sm text-green-700 hover:underline mt-2 inline-block">
                                         {{ $company->website }}
                                     </a>
                                 @else
-                                    <p class="text-sm text-gray-500 mt-2">Belum diisi</p>
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Belum diisi
+                                    </p>
                                 @endif
                             </div>
 
                         </div>
                     </div>
 
+                    {{-- SIDEBAR --}}
                     <div class="bg-[#123d32] rounded-3xl p-7 text-white shadow-sm">
                         <p class="text-sm text-green-200 font-semibold">
                             COMPANY PROFILE
@@ -165,7 +183,9 @@
                         </p>
 
                         <div class="mt-7 pt-5 border-t border-white/20">
-                            <p class="text-xs text-green-200">Terdaftar sejak</p>
+                            <p class="text-xs text-green-200">
+                                Terdaftar sejak
+                            </p>
                             <p class="font-semibold mt-1">
                                 {{ $company->created_at->format('d F Y') }}
                             </p>
@@ -174,6 +194,7 @@
 
                 </div>
 
+                {{-- KELOLA PROFIL --}}
                 <div class="mt-6 bg-white border border-green-100 rounded-2xl p-5 flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
                     <div>
                         <h3 class="font-bold text-[#183d32]">
@@ -184,16 +205,27 @@
                         </p>
                     </div>
 
-                    <form action="{{ route('companies.destroy') }}" method="POST"
-                          onsubmit="return confirm('Yakin ingin menghapus profil perusahaan?')">
-                        @csrf
-                        @method('DELETE')
+                    <div class="flex flex-wrap gap-3">
 
-                        <button type="submit"
-                                class="px-4 py-2.5 rounded-xl border border-red-200 text-red-600 text-sm font-semibold hover:bg-red-50">
-                            Hapus Profil
-                        </button>
-                    </form>
+                        <a href="{{ route('companies.edit', $company->id) }}"
+                           class="px-4 py-2.5 rounded-xl bg-[#176044] text-white text-sm font-semibold hover:bg-[#123d32]">
+                            Edit Profil
+                        </a>
+
+                        <form action="{{ route('companies.destroy', $company->id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Yakin ingin menghapus profil perusahaan?')">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit"
+                                    class="px-4 py-2.5 rounded-xl border border-red-200 text-red-600 text-sm font-semibold hover:bg-red-50">
+                                Hapus Profil
+                            </button>
+                        </form>
+
+                    </div>
                 </div>
 
             @endif

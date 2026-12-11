@@ -23,6 +23,8 @@ class JobVacancy extends Model
         'tanggal_publikasi',
         'batas_lamaran',
         'status',
+        'status_verifikasi',
+        'catatan_verifikasi',
     ];
 
     protected $casts = [

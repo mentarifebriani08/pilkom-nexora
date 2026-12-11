@@ -196,10 +196,9 @@
                             </a>
                         @endif
 
+                        {{-- CV MELALUI ROUTE PRIVAT --}}
                         @if ($application->cv_file)
-                            <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($application->cv_file) }}"
-                               target="_blank"
-                               rel="noopener noreferrer"
+                            <a href="{{ route('applications.cv', $application->id) }}"
                                class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-green-800 text-white text-sm font-semibold hover:bg-green-900 transition">
                                 Lihat CV
                             </a>

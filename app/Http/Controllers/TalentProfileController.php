@@ -8,6 +8,9 @@ use Illuminate\View\View;
 
 class TalentProfileController extends Controller
 {
+    /**
+     * Menampilkan profil talenta milik pengguna yang sedang login.
+     */
     public function index(): View
     {
         $profile = TalentProfile::where('user_id', auth()->id())->first();
@@ -15,19 +18,37 @@ class TalentProfileController extends Controller
         return view('talent-profile.index', compact('profile'));
     }
 
+    /**
+     * Menampilkan form pembuatan profil.
+     */
     public function create(): View|RedirectResponse
     {
         $profile = TalentProfile::where('user_id', auth()->id())->first();
 
         if ($profile) {
-            return redirect()->route('talent-profile.edit');
+            return redirect()->route('talent-profile.edit', $profile->id);
         }
 
         return view('talent-profile.create');
     }
 
+    /**
+     * Menyimpan profil talenta baru.
+     */
     public function store(Request $request): RedirectResponse
     {
+        // Pastikan pengguna belum memiliki profil.
+        $existingProfile = TalentProfile::where(
+            'user_id',
+            auth()->id()
+        )->first();
+
+        if ($existingProfile) {
+            return redirect()
+                ->route('talent-profile.index')
+                ->with('error', 'Kamu sudah memiliki profil talenta.');
+        }
+
         $validated = $request->validate([
             'nim' => ['nullable', 'string', 'max:30'],
             'program_studi' => ['nullable', 'string', 'max:255'],
@@ -48,20 +69,26 @@ class TalentProfileController extends Controller
             ->with('success', 'Profil talenta berhasil dibuat.');
     }
 
-    public function edit(): View|RedirectResponse
+    /**
+     * Menampilkan form edit profil.
+     */
+    public function edit($talent_profile): View
     {
-        $profile = TalentProfile::where('user_id', auth()->id())->first();
-
-        if (!$profile) {
-            return redirect()->route('talent-profile.create');
-        }
+        $profile = TalentProfile::where('user_id', auth()->id())
+            ->findOrFail($talent_profile);
 
         return view('talent-profile.edit', compact('profile'));
     }
 
-    public function update(Request $request): RedirectResponse
-    {
-        $profile = TalentProfile::where('user_id', auth()->id())->firstOrFail();
+    /**
+     * Memperbarui profil talenta.
+     */
+    public function update(
+        Request $request,
+        $talent_profile
+    ): RedirectResponse {
+        $profile = TalentProfile::where('user_id', auth()->id())
+            ->findOrFail($talent_profile);
 
         $validated = $request->validate([
             'nim' => ['nullable', 'string', 'max:30'],

@@ -64,6 +64,22 @@
                 dibandingkan kompetensi opsional.
             </p>
 
+            <div class="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
+
+                <span class="rounded-full bg-green-50 px-3 py-2 text-green-800">
+                    ✓ Sesuai
+                </span>
+
+                <span class="rounded-full bg-amber-50 px-3 py-2 text-amber-800">
+                    ↗ Perlu Ditingkatkan
+                </span>
+
+                <span class="rounded-full bg-red-50 px-3 py-2 text-red-800">
+                    × Belum Dimiliki
+                </span>
+
+            </div>
+
         </div>
 
         {{-- DAFTAR KANDIDAT --}}
@@ -119,15 +135,32 @@
                                 {{ $profile->headline ?? 'Belum ada headline profil' }}
                             </p>
 
+                            {{-- KOMPETENSI KANDIDAT --}}
                             <div class="mt-4 flex flex-wrap gap-2">
 
-                                @foreach($analysis['matched_competencies'] as $competency)
+                                @forelse($analysis['matched_competencies'] as $competency)
 
-                                    <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-800">
-                                        {{ $competency['nama'] }}
+                                    @if($competency['level_fit'] >= 100)
+
+                                        <span class="rounded-full bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-800">
+                                            ✓ {{ $competency['nama'] }} · Sesuai
+                                        </span>
+
+                                    @else
+
+                                        <span class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
+                                            ↗ {{ $competency['nama'] }} · Perlu ditingkatkan
+                                        </span>
+
+                                    @endif
+
+                                @empty
+
+                                    <span class="text-xs text-gray-400">
+                                        Belum ada kompetensi yang cocok.
                                     </span>
 
-                                @endforeach
+                                @endforelse
 
                             </div>
 
@@ -206,37 +239,108 @@
 
                 </div>
 
-                {{-- SKILL GAP --}}
+                {{-- SKILL GAP ANALYSIS --}}
                 <div class="mt-6 border-t border-gray-100 pt-5">
 
                     <h4 class="font-bold text-[#123d32]">
                         Skill Gap Analysis
                     </h4>
 
+                    <p class="mt-1 text-xs text-gray-500">
+                        Rincian kompetensi yang belum dimiliki atau masih perlu ditingkatkan.
+                    </p>
+
                     @if(count($analysis['skill_gaps']) > 0)
 
-                        <div class="mt-3 space-y-3">
+                        <div class="mt-4 space-y-3">
 
                             @foreach($analysis['skill_gaps'] as $gap)
 
-                                <div class="flex flex-col justify-between gap-2 rounded-xl bg-orange-50 p-4 sm:flex-row sm:items-center">
+                                @if(!empty($gap['talent_level']))
 
-                                    <div>
-                                        <p class="text-sm font-bold text-orange-900">
-                                            {{ $gap['nama'] }}
-                                        </p>
+                                    {{-- KOMPETENSI SUDAH DIMILIKI, LEVEL BELUM MEMENUHI --}}
+                                    <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
 
-                                        <p class="mt-1 text-xs text-orange-700">
-                                            {{ $gap['reason'] }}
-                                        </p>
+                                        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+
+                                            <div>
+                                                <div class="flex flex-wrap items-center gap-2">
+
+                                                    <p class="text-sm font-bold text-amber-900">
+                                                        {{ $gap['nama'] }}
+                                                    </p>
+
+                                                    <span class="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">
+                                                        Perlu Ditingkatkan
+                                                    </span>
+
+                                                </div>
+
+                                                <p class="mt-2 text-xs leading-5 text-amber-800">
+                                                    Kompetensi sudah dimiliki, tetapi level kemampuan
+                                                    belum memenuhi persyaratan lowongan.
+                                                </p>
+                                            </div>
+
+                                            <div class="flex flex-wrap gap-2 text-xs">
+
+                                                <div class="rounded-lg bg-white px-3 py-2">
+                                                    <p class="text-gray-400">Level saat ini</p>
+                                                    <p class="mt-1 font-bold text-amber-800">
+                                                        {{ ucfirst($gap['talent_level']) }}
+                                                    </p>
+                                                </div>
+
+                                                <div class="rounded-lg bg-white px-3 py-2">
+                                                    <p class="text-gray-400">Level dibutuhkan</p>
+                                                    <p class="mt-1 font-bold text-[#176044]">
+                                                        {{ ucfirst($gap['required_level']) }}
+                                                    </p>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
                                     </div>
 
-                                    <div class="text-xs font-semibold text-orange-800">
-                                        Level dibutuhkan:
-                                        {{ ucfirst($gap['required_level']) }}
+                                @else
+
+                                    {{-- KOMPETENSI BELUM DIMILIKI --}}
+                                    <div class="rounded-xl border border-red-100 bg-red-50 p-4">
+
+                                        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+
+                                            <div>
+                                                <div class="flex flex-wrap items-center gap-2">
+
+                                                    <p class="text-sm font-bold text-red-900">
+                                                        {{ $gap['nama'] }}
+                                                    </p>
+
+                                                    <span class="rounded-full bg-red-100 px-2.5 py-1 text-[10px] font-bold text-red-800">
+                                                        Belum Dimiliki
+                                                    </span>
+
+                                                </div>
+
+                                                <p class="mt-2 text-xs leading-5 text-red-700">
+                                                    Kompetensi ini belum tercatat dalam profil talenta.
+                                                </p>
+                                            </div>
+
+                                            <div class="rounded-lg bg-white px-3 py-2 text-xs">
+                                                <p class="text-gray-400">Level dibutuhkan</p>
+                                                <p class="mt-1 font-bold text-[#176044]">
+                                                    {{ ucfirst($gap['required_level']) }}
+                                                </p>
+                                            </div>
+
+                                        </div>
+
                                     </div>
 
-                                </div>
+                                @endif
 
                             @endforeach
 
@@ -244,8 +348,17 @@
 
                     @else
 
-                        <div class="mt-3 rounded-xl bg-green-50 p-4 text-sm font-medium text-green-800">
-                            Seluruh kompetensi dan level yang disyaratkan sudah terpenuhi.
+                        <div class="mt-4 rounded-xl border border-green-100 bg-green-50 p-4">
+
+                            <p class="text-sm font-bold text-green-800">
+                                ✓ Seluruh Kompetensi Terpenuhi
+                            </p>
+
+                            <p class="mt-1 text-xs text-green-700">
+                                Kandidat telah memenuhi seluruh kompetensi dan level
+                                yang disyaratkan oleh lowongan ini.
+                            </p>
+
                         </div>
 
                     @endif

@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Storage;
 
 class JobBoardController extends Controller
 {
+    /**
+     * Memastikan pengguna yang mengakses fitur adalah talenta.
+     */
     private function checkTalentRole(): void
     {
         abort_unless(
@@ -18,6 +21,9 @@ class JobBoardController extends Controller
         );
     }
 
+    /**
+     * Menampilkan daftar lowongan yang tersedia.
+     */
     public function index(Request $request)
     {
         $query = JobVacancy::with([
@@ -30,6 +36,7 @@ class JobBoardController extends Controller
                 ->orWhereDate('batas_lamaran', '>=', today());
         });
 
+        // Pencarian berdasarkan judul, lokasi, atau perusahaan.
         if ($request->filled('search')) {
             $search = $request->search;
 
@@ -46,6 +53,7 @@ class JobBoardController extends Controller
             });
         }
 
+        // Filter berdasarkan jenis pekerjaan.
         if ($request->filled('jenis_pekerjaan')) {
             $query->where(
                 'jenis_pekerjaan',
@@ -61,6 +69,9 @@ class JobBoardController extends Controller
         return view('job-board.index', compact('vacancies'));
     }
 
+    /**
+     * Menampilkan detail lowongan.
+     */
     public function show(int $id)
     {
         $vacancy = JobVacancy::with([
@@ -77,6 +88,7 @@ class JobBoardController extends Controller
         $application = null;
         $hasApplied = false;
 
+        // Memeriksa apakah talenta sudah melamar.
         if (Auth::check() && Auth::user()->role === 'talenta') {
             $application = Application::where(
                 'job_vacancy_id',
@@ -95,6 +107,9 @@ class JobBoardController extends Controller
         ));
     }
 
+    /**
+     * Mengirim lamaran pekerjaan.
+     */
     public function apply(Request $request, int $id)
     {
         $this->checkTalentRole();
@@ -106,6 +121,7 @@ class JobBoardController extends Controller
             })
             ->findOrFail($id);
 
+        // Mencegah lamaran ganda.
         $alreadyApplied = Application::where(
             'job_vacancy_id',
             $vacancy->id
@@ -119,6 +135,7 @@ class JobBoardController extends Controller
                 ->with('error', 'Kamu sudah pernah melamar lowongan ini.');
         }
 
+        // Validasi CV.
         $validated = $request->validate([
             'cv_file' => [
                 'nullable',
@@ -130,9 +147,10 @@ class JobBoardController extends Controller
 
         $cvPath = null;
 
+        // Simpan CV pada disk privat (local).
         if ($request->hasFile('cv_file')) {
             $cvPath = $request->file('cv_file')
-                ->store('cv-applications', 'public');
+                ->store('cv-applications', 'local');
         }
 
         Application::create([
@@ -148,10 +166,14 @@ class JobBoardController extends Controller
             ->with('success', 'Lamaran berhasil dikirim!');
     }
 
+    /**
+     * Mengunggah atau memperbarui CV pada lamaran.
+     */
     public function uploadCv(Request $request, int $id)
     {
         $this->checkTalentRole();
 
+        // Memastikan lamaran milik pengguna yang sedang login.
         $application = Application::where(
             'job_vacancy_id',
             $id
@@ -159,6 +181,7 @@ class JobBoardController extends Controller
         ->where('user_id', Auth::id())
         ->firstOrFail();
 
+        // Validasi file CV.
         $request->validate([
             'cv_file' => [
                 'required',
@@ -172,15 +195,18 @@ class JobBoardController extends Controller
             'cv_file.max' => 'Ukuran CV maksimal 2 MB.',
         ]);
 
+        // Simpan CV baru ke penyimpanan privat.
         $newCvPath = $request->file('cv_file')
-            ->store('cv-applications', 'public');
+            ->store('cv-applications', 'local');
 
+        // Hapus CV lama dari penyimpanan privat.
         if ($application->cv_file) {
-            Storage::disk('public')->delete(
+            Storage::disk('local')->delete(
                 $application->cv_file
             );
         }
 
+        // Perbarui lokasi file CV pada database.
         $application->update([
             'cv_file' => $newCvPath,
         ]);

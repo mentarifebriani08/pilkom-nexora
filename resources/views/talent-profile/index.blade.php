@@ -79,7 +79,7 @@
                             </p>
                         </div>
 
-                        <a href="{{ route('talent-profile.edit') }}"
+                        <a href="{{ route('talent-profile.edit', $profile->id) }}"
                             class="block text-center mt-7 bg-lime-300 hover:bg-lime-200 text-[#123d32] font-bold text-sm py-3 rounded-xl transition">
                             Edit Profil
                         </a>

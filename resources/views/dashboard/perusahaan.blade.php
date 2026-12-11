@@ -48,8 +48,8 @@
 
                     <p class="text-sm text-green-100 mt-3 leading-relaxed">
                         Kelola profil perusahaan, publikasikan peluang karier,
-                        dan temukan mahasiswa dengan kompetensi yang sesuai
-                        kebutuhan perusahaanmu.
+                        pantau pelamar, dan temukan mahasiswa dengan kompetensi
+                        yang sesuai kebutuhan perusahaan.
                     </p>
 
                     <a href="{{ route('companies.index') }}"
@@ -69,7 +69,7 @@
                     Company Workspace
                 </h2>
                 <p class="text-sm text-gray-500 mt-1">
-                    Akses fitur utama pengelolaan perusahaan.
+                    Akses dan kelola seluruh aktivitas perusahaan melalui NEXORA.
                 </p>
             </div>
 
@@ -88,8 +88,8 @@
                     </h3>
 
                     <p class="text-sm text-gray-500 mt-2 leading-relaxed">
-                        Lengkapi informasi, bidang industri, alamat,
-                        dan identitas perusahaan.
+                        Kelola informasi perusahaan, bidang industri,
+                        alamat, dan identitas perusahaan.
                     </p>
 
                     <p class="text-sm font-bold text-emerald-700 mt-5">
@@ -98,7 +98,9 @@
                 </a>
 
                 {{-- VACANCY --}}
-                <div class="bg-white rounded-2xl border border-green-100 p-6 shadow-sm">
+                <a href="{{ route('vacancies.index') }}"
+                   class="group bg-white rounded-2xl border border-green-100 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+
                     <div class="w-12 h-12 rounded-xl bg-lime-50 flex items-center justify-center text-2xl mb-5">
                         💼
                     </div>
@@ -108,17 +110,19 @@
                     </h3>
 
                     <p class="text-sm text-gray-500 mt-2 leading-relaxed">
-                        Fitur publikasi dan pengelolaan lowongan
-                        akan tersedia di modul berikutnya.
+                        Buat dan kelola lowongan kerja, pantau status
+                        verifikasi, serta atur peluang karier perusahaan.
                     </p>
 
-                    <p class="text-sm font-bold text-gray-400 mt-5">
-                        Segera Hadir
+                    <p class="text-sm font-bold text-emerald-700 mt-5">
+                        Kelola Lowongan &rarr;
                     </p>
-                </div>
+                </a>
 
                 {{-- TALENT MATCHING --}}
-                <div class="bg-white rounded-2xl border border-green-100 p-6 shadow-sm">
+                <a href="{{ route('talent-matching.index') }}"
+                   class="group bg-white rounded-2xl border border-green-100 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+
                     <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-2xl mb-5">
                         ✨
                     </div>
@@ -128,14 +132,14 @@
                     </h3>
 
                     <p class="text-sm text-gray-500 mt-2 leading-relaxed">
-                        Temukan kandidat berdasarkan kesesuaian
-                        kompetensi dengan kebutuhan perusahaan.
+                        Lihat rekomendasi kandidat berdasarkan kecocokan
+                        kompetensi dengan kebutuhan lowongan perusahaan.
                     </p>
 
-                    <p class="text-sm font-bold text-gray-400 mt-5">
-                        Segera Hadir
+                    <p class="text-sm font-bold text-emerald-700 mt-5">
+                        Temukan Talenta &rarr;
                     </p>
-                </div>
+                </a>
 
             </div>
 
@@ -144,10 +148,12 @@
                 <p class="text-sm font-bold text-[#183d32]">
                     Tentang NEXORA
                 </p>
+
                 <p class="text-sm text-gray-500 mt-2 leading-relaxed">
                     NEXORA menghubungkan perusahaan dengan talenta
                     mahasiswa Pendidikan Ilmu Komputer melalui
-                    pemetaan kompetensi dan peluang karier.
+                    pemetaan kompetensi, rekomendasi kandidat,
+                    dan peluang karier.
                 </p>
             </div>
 

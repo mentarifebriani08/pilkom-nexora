@@ -7,22 +7,35 @@ use Illuminate\Support\Facades\Auth;
 
 class CompanyController extends Controller
 {
+    /**
+     * Memastikan pengguna memiliki role perusahaan.
+     */
     private function checkCompanyRole(): void
     {
         abort_unless(
-            Auth::user()->role === 'perusahaan',
+            Auth::check() && Auth::user()->role === 'perusahaan',
             403,
             'Akses hanya untuk akun perusahaan.'
         );
     }
 
-    private function getCompany(): Company
+    /**
+     * Memastikan perusahaan yang diakses adalah milik akun login.
+     */
+    private function authorizeCompany(Company $company): void
     {
         $this->checkCompanyRole();
 
-        return Company::where('user_id', Auth::id())->firstOrFail();
+        abort_unless(
+            (int) $company->user_id === (int) Auth::id(),
+            403,
+            'Kamu tidak memiliki akses ke profil perusahaan ini.'
+        );
     }
 
+    /**
+     * Menampilkan profil perusahaan milik akun login.
+     */
     public function index()
     {
         $this->checkCompanyRole();
@@ -32,6 +45,9 @@ class CompanyController extends Controller
         return view('companies.index', compact('company'));
     }
 
+    /**
+     * Menampilkan formulir pembuatan profil perusahaan.
+     */
     public function create()
     {
         $this->checkCompanyRole();
@@ -45,6 +61,9 @@ class CompanyController extends Controller
         return view('companies.create');
     }
 
+    /**
+     * Menyimpan profil perusahaan baru.
+     */
     public function store(Request $request)
     {
         $this->checkCompanyRole();
@@ -74,16 +93,22 @@ class CompanyController extends Controller
             ->with('success', 'Profil perusahaan berhasil dibuat.');
     }
 
-    public function edit()
+    /**
+     * Menampilkan formulir edit profil perusahaan.
+     */
+    public function edit(Company $company)
     {
-        $company = $this->getCompany();
+        $this->authorizeCompany($company);
 
         return view('companies.edit', compact('company'));
     }
 
-    public function update(Request $request)
+    /**
+     * Memperbarui profil perusahaan.
+     */
+    public function update(Request $request, Company $company)
     {
-        $company = $this->getCompany();
+        $this->authorizeCompany($company);
 
         $validated = $request->validate([
             'nama_perusahaan' => 'required|string|max:255',
@@ -101,14 +126,27 @@ class CompanyController extends Controller
             ->with('success', 'Profil perusahaan berhasil diperbarui.');
     }
 
-    public function destroy()
+    /**
+     * Menghapus profil perusahaan.
+     */
+    public function destroy(Company $company)
     {
-        $company = $this->getCompany();
+        $this->authorizeCompany($company);
+
+        // Cegah penghapusan perusahaan yang masih memiliki lowongan.
+        if ($company->jobVacancies()->exists()) {
+            return redirect()
+                ->route('companies.index')
+                ->with(
+                    'error',
+                    'Profil perusahaan tidak dapat dihapus karena masih memiliki lowongan.'
+                );
+        }
 
         $company->delete();
 
-                       return redirect()
-            ->route('company-applications.show', $application->id)
-            ->with('success', 'Status lamaran berhasil diperbarui.');
+        return redirect()
+            ->route('companies.index')
+            ->with('success', 'Profil perusahaan berhasil dihapus.');
     }
 }
