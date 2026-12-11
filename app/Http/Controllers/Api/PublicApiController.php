@@ -6,11 +6,13 @@ use App\Models\JobVacancy;
 use App\Models\Competency;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PublicApiController extends Controller
 {
     /**
-     * Format data lowongan untuk respons API publik.
+     * Format data lowongan agar hanya informasi publik
+     * yang dikirimkan melalui API.
      */
     private function formatVacancy(JobVacancy $vacancy): array
     {
@@ -43,20 +45,50 @@ class PublicApiController extends Controller
     }
 
     /**
-     * API daftar lowongan publik.
+     * GET /api/v1/lowongan
+     *
+     * Menampilkan daftar lowongan aktif dan terpublikasi.
+     * Mendukung pencarian dan filter jenis pekerjaan.
      */
     public function vacancies(Request $request): JsonResponse
     {
+        $request->validate([
+            'search' => [
+                'sometimes',
+                'nullable',
+                'string',
+                'max:100',
+            ],
+
+            'jenis_pekerjaan' => [
+                'sometimes',
+                'nullable',
+                'string',
+                Rule::in([
+                    'full_time',
+                    'part_time',
+                    'internship',
+                    'freelance',
+                ]),
+            ],
+        ], [
+            'search.string' => 'Kata pencarian harus berupa teks.',
+            'search.max' => 'Kata pencarian maksimal 100 karakter.',
+            'jenis_pekerjaan.string' => 'Jenis pekerjaan harus berupa teks.',
+            'jenis_pekerjaan.in' => 'Jenis pekerjaan harus berupa full_time, part_time, internship, atau freelance.',
+        ]);
+
         $query = JobVacancy::with([
             'company:id,nama_perusahaan,bidang_industri,alamat',
             'competencies:id,nama_kompetensi,kategori',
         ])
-        ->where('status', 'published')
-        ->where(function ($query) {
-            $query->whereNull('batas_lamaran')
-                ->orWhereDate('batas_lamaran', '>=', today());
-        });
+            ->where('status', 'published')
+            ->where(function ($query) {
+                $query->whereNull('batas_lamaran')
+                    ->orWhereDate('batas_lamaran', '>=', today());
+            });
 
+        // Pencarian berdasarkan judul, lokasi, atau perusahaan.
         if ($request->filled('search')) {
             $search = $request->query('search');
 
@@ -73,6 +105,7 @@ class PublicApiController extends Controller
             });
         }
 
+        // Filter berdasarkan jenis pekerjaan.
         if ($request->filled('jenis_pekerjaan')) {
             $query->where(
                 'jenis_pekerjaan',
@@ -99,7 +132,9 @@ class PublicApiController extends Controller
     }
 
     /**
-     * API detail lowongan publik.
+     * GET /api/v1/lowongan/{id}
+     *
+     * Menampilkan detail lowongan berdasarkan ID.
      */
     public function vacancyDetail(int $id): JsonResponse
     {
@@ -107,12 +142,12 @@ class PublicApiController extends Controller
             'company:id,nama_perusahaan,bidang_industri,alamat',
             'competencies:id,nama_kompetensi,kategori',
         ])
-        ->where('status', 'published')
-        ->where(function ($query) {
-            $query->whereNull('batas_lamaran')
-                ->orWhereDate('batas_lamaran', '>=', today());
-        })
-        ->findOrFail($id);
+            ->where('status', 'published')
+            ->where(function ($query) {
+                $query->whereNull('batas_lamaran')
+                    ->orWhereDate('batas_lamaran', '>=', today());
+            })
+            ->findOrFail($id);
 
         return response()->json([
             'success' => true,
@@ -122,12 +157,19 @@ class PublicApiController extends Controller
     }
 
     /**
-     * API daftar kompetensi.
+     * GET /api/v1/kompetensi
+     *
+     * Menampilkan daftar kompetensi yang tersedia.
      */
     public function competencies(): JsonResponse
     {
         $competencies = Competency::query()
-            ->select('id', 'nama_kompetensi', 'kategori', 'deskripsi')
+            ->select(
+                'id',
+                'nama_kompetensi',
+                'kategori',
+                'deskripsi'
+            )
             ->orderBy('nama_kompetensi')
             ->get();
 

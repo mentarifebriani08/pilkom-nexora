@@ -1,14 +1,17 @@
 <?php
-
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
 {
     /**
-     * The list of the inputs that are never flashed to the session on validation exceptions.
+     * Daftar input yang tidak disimpan ke session
+     * ketika terjadi validation exception.
      *
      * @var array<int, string>
      */
@@ -19,12 +22,45 @@ class Handler extends ExceptionHandler
     ];
 
     /**
-     * Register the exception handling callbacks for the application.
+     * Register exception handling callbacks.
      */
     public function register(): void
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        /**
+         * Penanganan error validasi khusus API.
+         */
+        $this->renderable(function (
+            ValidationException $e,
+            Request $request
+        ) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validasi parameter gagal.',
+                    'errors' => $e->errors(),
+                    'data' => null,
+                ], 422);
+            }
+        });
+
+        /**
+         * Penanganan error 404 khusus API.
+         */
+        $this->renderable(function (
+            NotFoundHttpException $e,
+            Request $request
+        ) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Data yang diminta tidak ditemukan.',
+                    'data' => null,
+                ], 404);
+            }
         });
     }
 }
